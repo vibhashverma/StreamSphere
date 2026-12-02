@@ -17,3 +17,4 @@ playwright-report/
 *.tsbuildinfo
 apps/web/next-env.d.ts
 videos/final-demo/raw/
+.vscode/
