@@ -3,6 +3,7 @@
  * Mermaid is not a project dependency; point MERMAID_JS at its dist/mermaid.min.js:
  *   npm install --prefix <tmp> mermaid && MERMAID_JS=<tmp>/node_modules/mermaid/dist/mermaid.min.js node scripts/render-diagrams.mjs
  */
+/* global window, document -- evaluated inside the browser page */
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
