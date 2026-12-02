@@ -1,0 +1,4 @@
+YAML syntax check only. Docker is not installed on this machine: no image was built and no container was run.
+parses: docker-compose.yml | services: postgres, redis, api, edge, recommendations, worker, web, test-media, seed
+parses: docker-compose.staging.yml | services: web, proxy
+parses: docker-compose.prod.yml | services: api, edge, worker, web, postgres, proxy

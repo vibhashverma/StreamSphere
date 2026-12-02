@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/__pycache__
+.git
+.venv
+.local
+.tools
+.env
+.env.*
+**/coverage
+**/test-results
+evidence
+reports
+videos

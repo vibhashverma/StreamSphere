@@ -1,0 +1,16 @@
+# Staging: the base stack behind the TLS proxy, with synthetic data allowed.
+#   docker compose --env-file .env.staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+services:
+  web:
+    ports: !reset []
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { DOMAIN: '${DOMAIN:?set DOMAIN}' }
+    ports: ['80:80', '443:443']
+    volumes: ['./deploy/Caddyfile:/etc/caddy/Caddyfile:ro', 'caddydata:/data']
+    depends_on:
+      web: { condition: service_healthy }
+    mem_limit: 128m
+volumes:
+  caddydata:

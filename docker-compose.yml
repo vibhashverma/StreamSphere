@@ -1,0 +1,141 @@
+# Local container environment. Only the web port is published, on loopback.
+#   cp .env.example .env.docker   (replace every secret and add POSTGRES_PASSWORD)
+#   docker compose --env-file .env.docker up -d --build
+#   docker compose --env-file .env.docker --profile seed run --rm seed
+# STATUS: written for this project; NOT executed (Docker was not available on the build machine).
+x-app-env: &app-env
+  NODE_ENV: development
+  DATABASE_URL: postgres://streamsphere:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/streamsphere
+  API_INTERNAL_URL: http://api:4600
+  RECO_URL: http://recommendations:8600
+  WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3600,http://127.0.0.1:3600}
+  JWT_SECRET: ${JWT_SECRET:?}
+  PLAYBACK_SIGNING_KEYS: ${PLAYBACK_SIGNING_KEYS:?}
+  PLAYBACK_ACTIVE_KID: ${PLAYBACK_ACTIVE_KID:-k1}
+  WORKER_TOKEN: ${WORKER_TOKEN:?}
+  EDGE_TOKEN: ${EDGE_TOKEN:?}
+  RECO_TOKEN: ${RECO_TOKEN:?}
+  PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?}
+  REDIS_URL: redis://redis:6379
+  STORAGE_DRIVER: fs
+  STORAGE_FS_ROOT: .local/storage
+  MAIL_SINK_DIR: .local/mail
+
+x-node-health: &node-health
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 20s
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: streamsphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: streamsphere
+    volumes: ['pgdata:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'streamsphere']
+      interval: 10s
+      retries: 10
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--save', '', '--appendonly', 'no', '--maxmemory', '96mb', '--maxmemory-policy', 'volatile-ttl']
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-h', '127.0.0.1', 'ping']
+      interval: 10s
+    mem_limit: 128m
+
+  api:
+    <<: *hardening
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: api } }
+    environment: *app-env
+    volumes: ['media:/app/.local/storage', 'mail:/app/.local/mail']
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      <<: *node-health
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:4600/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    mem_limit: 384m
+    cpus: 1.0
+
+  edge:
+    <<: *hardening
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: edge } }
+    environment: *app-env
+    volumes: ['media:/app/.local/storage:ro']
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      <<: *node-health
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:4610/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    mem_limit: 256m
+    cpus: 1.0
+
+  recommendations:
+    <<: *hardening
+    build: { context: ., dockerfile: docker/recommendations.Dockerfile }
+    environment: { RECO_TOKEN: '${RECO_TOKEN:?}' }
+    healthcheck:
+      <<: *node-health
+      test: ['CMD', 'python', '-c', "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8600/ready',timeout=3)"]
+    mem_limit: 192m
+    cpus: 0.5
+
+  worker:
+    <<: *hardening
+    build: { context: ., dockerfile: docker/worker.Dockerfile }
+    environment: *app-env
+    volumes: ['media:/app/.local/storage']
+    depends_on:
+      api: { condition: service_healthy }
+    # Transcoding is the heavy workload; bound it so it cannot starve playback.
+    mem_limit: 1g
+    cpus: 2.0
+    pids_limit: 256
+    stop_grace_period: 30s
+
+  web:
+    <<: *hardening
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    ports: ['127.0.0.1:${WEB_PORT:-3600}:3600']
+    depends_on:
+      api: { condition: service_healthy }
+      edge: { condition: service_healthy }
+    healthcheck:
+      <<: *node-health
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3600/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    mem_limit: 384m
+
+  test-media:
+    profiles: [seed]
+    build: { context: ., dockerfile: docker/worker.Dockerfile }
+    command: ['python', '/app/media/generate.py']
+    volumes: ['testmedia:/app/.local/test-media']
+
+  seed:
+    profiles: [seed]
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: api } }
+    command: ['node', '/app/node_modules/tsx/dist/cli.mjs', 'src/db/seed.ts']
+    environment: *app-env
+    volumes: ['media:/app/.local/storage', 'testmedia:/app/.local/test-media:ro']
+    depends_on:
+      test-media: { condition: service_completed_successfully }
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  media:
+  mail:
+  testmedia:

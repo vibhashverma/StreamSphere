@@ -1,0 +1,26 @@
+# TLS certificates are obtained automatically for $DOMAIN. Access logging is deliberately
+# not enabled: media URLs carry playback tokens.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	# Service-to-service endpoints are never reachable from outside.
+	@internal path /api/v1/internal/* /metrics
+	respond @internal 404
+
+	handle /media/t/* {
+		reverse_proxy edge:4610
+	}
+	handle /api/* {
+		reverse_proxy api:4600
+	}
+	handle {
+		reverse_proxy web:3600
+	}
+}

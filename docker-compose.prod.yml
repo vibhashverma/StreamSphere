@@ -1,0 +1,21 @@
+# Production overrides, applied after the staging file (proxy and TLS):
+#   docker compose --env-file .env.production -f docker-compose.yml -f docker-compose.staging.yml -f docker-compose.prod.yml up -d --build
+# NODE_ENV=production disables seeding and the sandbox simulation controls.
+# A real deployment must also replace the mocked payment, e-mail and CDN integrations.
+services:
+  api:
+    environment: { NODE_ENV: production, WEB_ORIGIN: 'https://${DOMAIN:?}' }
+    restart: always
+  edge:
+    environment: { NODE_ENV: production }
+    restart: always
+  worker:
+    environment: { NODE_ENV: production, TRANSCODER: ffmpeg }
+    restart: always
+  web:
+    restart: always
+  postgres:
+    # No published ports: the database is reachable only inside the compose network.
+    restart: always
+  proxy:
+    restart: always
