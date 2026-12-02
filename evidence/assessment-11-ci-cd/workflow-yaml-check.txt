@@ -1,0 +1,3 @@
+YAML syntax check only. The workflows have not run on GitHub: no remote is configured.
+parses: .github/workflows/ci.yml | jobs: static, test, e2e, security, images
+parses: .github/workflows/deploy.yml | jobs: staging, production

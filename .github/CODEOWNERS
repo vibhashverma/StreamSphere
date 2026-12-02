@@ -1,0 +1,17 @@
+# Replace the placeholder teams with real GitHub teams before enabling "Require review from Code Owners".
+*                                          @OWNER/maintainers
+
+# Security-critical paths: playback, signing, entitlement and storage
+/packages/shared/src/playbackToken.ts      @OWNER/playback-security
+/packages/shared/src/storage.ts            @OWNER/playback-security
+/apps/edge/                                @OWNER/playback-security
+/apps/api/src/modules/playback/            @OWNER/playback-security
+/apps/api/src/modules/entitlements/        @OWNER/playback-security
+/apps/api/src/modules/subscriptions/       @OWNER/playback-security
+/apps/api/src/modules/payments/            @OWNER/playback-security
+/apps/api/src/modules/auth/                @OWNER/playback-security
+/apps/media-worker/pipeline/storage.py     @OWNER/playback-security
+/database/migrations/                      @OWNER/data
+/apps/media-worker/profiles/               @OWNER/media
+/.github/                                  @OWNER/maintainers
+/deploy/                                   @OWNER/maintainers

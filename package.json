@@ -26,7 +26,7 @@
     "test:py": "node scripts/py.mjs -m pytest apps/media-worker/tests apps/recommendations/tests -q",
     "build": "npm run build -w apps/web",
     "openapi": "npm run openapi -w apps/api",
-    "lint:py": "node scripts/py.mjs -m ruff check apps media"
+    "lint:py": "node scripts/py.mjs -m ruff check apps media scripts"
   },
   "devDependencies": {
     "eslint": "^9.39.5",

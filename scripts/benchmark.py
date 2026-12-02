@@ -3,14 +3,13 @@
   .venv/Scripts/python scripts/benchmark.py [output-file]
 """
 import hashlib
-import json
 import os
 import platform
 import statistics
 import sys
 import tempfile
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +21,7 @@ from pipeline.storage import FsStorage  # noqa: E402
 from services.ranking import rank  # noqa: E402
 
 lines = [
-    f"Benchmark run {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+    f"Benchmark run {datetime.now(UTC).isoformat(timespec='seconds')}",
     f"machine: {platform.system()} {platform.release()}, {os.cpu_count()} logical CPUs, Python {platform.python_version()}",
     "",
     "Media pipeline, profile v1, real FFmpeg (validate, renditions, thumbnails, manifest, promote); synthetic clips",
@@ -48,7 +47,7 @@ for clip in sorted((ROOT / ".local" / "test-media").glob("*.mp4")):
     seconds = result["metadata"]["durationMs"] / 1000
     lines.append(f"{clip.name:<26}{len(data) // 1024:>10}{seconds:>9.1f}{len(result['renditions']):>12}{wall:>8.1f}{seconds / wall:>12.2f}{rerun:>10.1f}")
 
-now = datetime.now(timezone.utc)
+now = datetime.now(UTC)
 genres = ["drama", "science", "abstract", "music", "education", "documentary"]
 lines += ["", "Ranking service (in-process call, 200 history items, 30 repetitions)", f"{'candidates':<12}{'median ms':>10}{'p95 ms':>10}"]
 history = [HistoryItem(titleId=f"h{i}", genres=[genres[i % 6]], completed=i % 3 == 0, completionRate=(i % 10) / 10, watchedAt=now - timedelta(days=i % 90)) for i in range(200)]

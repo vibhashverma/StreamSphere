@@ -1,0 +1,142 @@
+# STATUS: not yet executed on GitHub (no remote is configured). The same commands were run locally.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Throwaway values for ephemeral CI services only.
+  DATABASE_URL: postgres://streamsphere:ci-only-password@127.0.0.1:5432/streamsphere
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: '**/requirements*.txt' }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: ruff check apps media scripts
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_USER: streamsphere, POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: streamsphere }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U streamsphere" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: '**/requirements*.txt' }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt
+      - run: node scripts/init-env.mjs
+      - run: PGPASSWORD=ci-only-password createdb -h 127.0.0.1 -U streamsphere streamsphere_test
+      - name: API, capstone, incident, edge and web tests with coverage
+        run: |
+          npm run test -w apps/api -- --coverage --coverage.include='src/**'
+          npm run test -w apps/edge
+          npm run test -w apps/web
+      - name: Media pipeline (real FFmpeg) and recommendation tests
+        run: coverage run --source=apps/media-worker,apps/recommendations -m pytest apps/media-worker/tests apps/recommendations/tests && coverage report --omit="*/tests/*"
+      - name: Mutation check of the security guards
+        run: node scripts/mutation-check.mjs --out ci-artifacts/mutation-check.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-reports, path: ci-artifacts, if-no-files-found: ignore }
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: test
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_USER: streamsphere, POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: streamsphere }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U streamsphere" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: '**/requirements*.txt' }
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt
+      - run: node scripts/init-env.mjs
+      - run: python media/generate.py
+      - run: npm run build
+      - name: Start the stack, seed, smoke test and run browser tests
+        run: |
+          node scripts/stack.mjs &
+          timeout 240 bash -c 'until curl -fs http://127.0.0.1:3600/login >/dev/null; do sleep 2; done'
+          npm run db:seed
+          node scripts/smoke.mjs
+          npm run e2e -w apps/web
+          node scripts/stack-stop.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-failures, path: apps/web/test-results }
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: pip install pip-audit && pip-audit -r apps/media-worker/requirements.txt -r apps/recommendations/requirements.txt
+      - name: Secret scan (full history)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Filesystem and configuration scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with: { scan-type: fs, scanners: 'vuln,misconfig', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [static, test]
+    strategy:
+      matrix:
+        include:
+          - { name: api, file: docker/node.Dockerfile, args: APP=api }
+          - { name: edge, file: docker/node.Dockerfile, args: APP=edge }
+          - { name: web, file: docker/web.Dockerfile, args: '' }
+          - { name: worker, file: docker/worker.Dockerfile, args: '' }
+          - { name: recommendations, file: docker/recommendations.Dockerfile, args: '' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          build-args: ${{ matrix.args }}
+          load: true
+          tags: streamsphere/${{ matrix.name }}:${{ github.sha }}
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: { image-ref: 'streamsphere/${{ matrix.name }}:${{ github.sha }}', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
