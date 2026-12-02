@@ -1,0 +1,5 @@
+2026-12-02T20:35:41.540Z
++   229 ms  reproduce: paying customer is refused  {"code":"subscription_expired"}
++   229 ms  evidence: support timeline  {"subscription":"active","entitledTier":0,"entitlements":[{"tier":2,"validFrom":"2026-12-02T20:37:43.374Z","validUntil":"2027-01-01T20:37:43.373Z","revokedAt":"2026-12-02T20:35:41.447Z"}]}
++   252 ms  fix: resync from the authoritative subscription rows  {"entitlementsRebuilt":1,"revokedSessions":0}
++   293 ms  verified: playback authorised and the action audited

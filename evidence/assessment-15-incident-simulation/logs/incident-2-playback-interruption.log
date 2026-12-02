@@ -1,0 +1,5 @@
+2026-12-02T20:35:41.245Z
++   383 ms  reproduce: viewer at 42 s loses the network for longer than the 60 s session timeout
++   418 ms  evidence  {"segment":403,"segmentCode":"session_inactive","heartbeat":"session_ended"}
++   438 ms  recovery: a new authorisation resumes  {"status":201,"resumePositionMs":42000}
++   464 ms  verified: segments flow again  {"status":200}

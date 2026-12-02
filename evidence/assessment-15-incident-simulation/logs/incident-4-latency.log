@@ -1,0 +1,5 @@
+2026-12-02T20:35:48.142Z
++   247 ms  reproduce: every session check takes an extra 150 ms
++  5570 ms  before (edge session cache disabled)  {"requests":30,"introspections":30,"p50Ms":178,"p95Ms":191,"totalMs":5322}
++  5964 ms  after (1000 ms positive cache with request coalescing)  {"requests":30,"introspections":1,"p50Ms":7,"p95Ms":10,"totalMs":393}
++  6312 ms  verified: a revoked session is refused once the cache window has passed  {"status":403}

@@ -1,0 +1,5 @@
+2026-12-02T20:35:49.220Z
++   265 ms  reproduce: the storage root disappears
++   302 ms  evidence  {"segment":{"status":503,"code":"storage_unavailable","retryAfter":"5"},"apiReady":{"status":503,"checks":{"database":true,"storage":false,"cache":true}},"edgeReady":{"status":503,"checks":{"storage":false}},"completeJob":{"status":503,"code":"storage_unavailable"}}
++   305 ms  fix: storage restored
++   337 ms  verified: playback, readiness and the interrupted job all recover  {"job":"succeeded"}

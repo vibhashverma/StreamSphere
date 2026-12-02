@@ -1,0 +1,5 @@
+Real defect found by the end-to-end test: when every video segment request failed, the player kept retrying.
+Measured 2026-12-03 in Google Chrome against the running stack, segment requests aborted by the browser (Playwright route).
+before (hls.js default fragment retry policy, give up after more than 3 fatal errors):  {"secondsUntilViewerIsTold":115.1,"failedSegmentRequests":28}
+after  (bounded fragLoadPolicy, give up after more than 2 fatal errors):                {"secondsUntilViewerIsTold":1.1,"failedSegmentRequests":9}
+regression test: apps/web/e2e/journey.spec.ts "shows a recoverable error when segments fail mid-stream" (limit 60 s)

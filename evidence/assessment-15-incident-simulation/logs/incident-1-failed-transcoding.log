@@ -1,0 +1,8 @@
+2026-12-02T20:35:40.776Z
++    67 ms  reproduce: worker claims the job  {"jobId":"4ca97ad5-9a96-42a4-a8f2-da56343942b8","attempt":1}
++    82 ms  reproduce: first worker dies; lease expires; second worker takes over  {"attempt":2}
++   103 ms  evidence: the dead worker returns and is fenced  {"status":409,"code":"lease_lost"}
++   138 ms  evidence: job dashboard  {"status":"failed","history":[{"attempt":1,"outcome":"lease_expired","error":"worker stopped sending heartbeats"},{"attempt":2,"outcome":"failed","error":"moov atom not found: the source file is truncated"}]}
++   290 ms  containment: publishing is blocked  {"code":"publish_blocked"}
++   389 ms  fix: source replaced in storage, operator retries, job succeeds  {"attempt":3,"status":"succeeded"}
++   407 ms  prevention: retry is audited  {"auditRows":1}

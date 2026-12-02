@@ -14,6 +14,12 @@ async function staffToken(request: APIRequestContext, email: string) {
   const res = await request.post('/api/v1/auth/login', { data: { email, password: PASSWORD, device: { name: 'E2E staff', platform: 'web' } } });
   return (await res.json()).accessToken as string;
 }
+/** Each browser context is a new device. Release earlier ones so reruns stay inside the plan's device limit. */
+async function releaseDevices(request: APIRequestContext, email: string) {
+  const headers = { authorization: `Bearer ${await staffToken(request, email)}` };
+  const devices = (await (await request.get('/api/v1/me/devices', { headers })).json()).data as { id: string; current?: boolean }[];
+  for (const device of devices.filter((d) => !d.current)) await request.delete(`/api/v1/me/devices/${device.id}`, { headers });
+}
 const playing = (page: Page, seconds: number) => page.waitForFunction((s) => (document.querySelector('video')?.currentTime ?? 0) > s, seconds, { timeout: 30000 });
 
 test('subscribe, play, resume, then lose access when the subscription lapses', async ({ page, request }) => {
@@ -72,6 +78,7 @@ test('subscribe, play, resume, then lose access when the subscription lapses', a
 });
 
 test('a copied link is refused without the device key, and viewers cannot open staff screens', async ({ page, request }) => {
+  await releaseDevices(request, 'viewer@streamsphere.test');
   await signIn(page, 'viewer@streamsphere.test');
   const wait = page.waitForRequest((r) => r.url().endsWith('master.m3u8'));
   await page.goto('/titles/fractal-voyage');
@@ -84,7 +91,8 @@ test('a copied link is refused without the device key, and viewers cannot open s
   await shot(page, 'viewer-blocked-from-admin');
 });
 
-test('shows a recoverable error when segments fail mid-stream', async ({ page }) => {
+test('shows a recoverable error when segments fail mid-stream', async ({ page, request }) => {
+  await releaseDevices(request, 'viewer@streamsphere.test');
   await signIn(page, 'viewer@streamsphere.test');
   await page.route('**/media/t/**/*.ts', (route) => route.abort('connectionfailed'));
   await page.goto('/titles/aurora-test-pattern');
