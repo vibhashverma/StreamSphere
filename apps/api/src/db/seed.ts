@@ -213,7 +213,7 @@ for (const s of seeds) {
       "INSERT INTO source_uploads(id,asset_id,filename,size_bytes,sha256,chunk_size,total_chunks,status,storage_key,expires_at) VALUES ($1,$2,$3,$4,$5,$8,1,'completed',$6,$7)",
       [uploadId, asset, `${s.media}.mp4`, file.length, sha256(file), key, days(1), file.length],
     );
-    await enqueueJob(db, asset, 1);
+    await enqueueJob(db, asset, 1, new Date());
   }
 }
 

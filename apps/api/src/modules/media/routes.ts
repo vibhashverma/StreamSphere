@@ -124,7 +124,7 @@ export const mediaRoutes = [
       const upload = await one(ctx.db, 'SELECT * FROM source_uploads WHERE id=$1', [params.uploadId]);
       if (!upload) throw notFound('Upload');
       if (upload.status === 'completed') {
-        const job = await enqueueJob(ctx.db, upload.asset_id, 1);
+        const job = await enqueueJob(ctx.db, upload.asset_id, 1, ctx.clock.now());
         return { assetId: upload.asset_id, jobId: job.jobId, status: job.status };
       }
       if (upload.status !== 'pending') throw conflict('upload_closed', 'This upload failed. Start a new one');
@@ -153,7 +153,7 @@ export const mediaRoutes = [
         await client.query("UPDATE source_uploads SET status='completed' WHERE id=$1", [upload.id]);
         await client.query("UPDATE media_assets SET status='uploaded', updated_at=now() WHERE id=$1 AND status='uploading'", [upload.asset_id]);
         await audit(client, { actor: user, action: 'media.upload_completed', entityType: 'asset', entityId: upload.asset_id, requestId });
-        return enqueueJob(client, upload.asset_id, 1);
+        return enqueueJob(client, upload.asset_id, 1, ctx.clock.now());
       });
       await Promise.all(parts.map((_, i) => ctx.storage.remove(chunkKey(upload.id, i)).catch(() => undefined)));
       return { assetId: upload.asset_id, jobId: job.jobId, status: job.status };
@@ -233,7 +233,7 @@ export const mediaRoutes = [
     handler: async ({ ctx, user, params, body, requestId }) => {
       const upload = await one(ctx.db, "SELECT 1 FROM source_uploads WHERE asset_id=$1 AND status='completed'", [params.assetId]);
       if (!upload) throw conflict('processing_not_ready', 'The asset has no completed source upload');
-      const job = await enqueueJob(ctx.db, params.assetId!, body.profileVersion);
+      const job = await enqueueJob(ctx.db, params.assetId!, body.profileVersion, ctx.clock.now());
       if (job.created) await audit(ctx.db, { actor: user, action: 'media.job_created', entityType: 'job', entityId: job.jobId, requestId });
       return job;
     },

@@ -162,8 +162,9 @@ export async function harness(overrides: Partial<Config> = {}) {
         "INSERT INTO source_uploads(id,asset_id,filename,size_bytes,sha256,chunk_size,total_chunks,status,storage_key,expires_at) VALUES ($1,$2,'a.mp4',3,$3,3,1,'completed',$4,now())",
         [uploadId, assetId, sha256('abc'), `uploads/${uploadId}/source`],
       );
-      await db.query('INSERT INTO processing_jobs(asset_id,profile_version) VALUES ($1,1)', [assetId]);
+      await db.query('INSERT INTO processing_jobs(asset_id,profile_version,run_after) VALUES ($1,1,$2)', [assetId, clock.now()]);
       const claim = await worker('/claim', { workerId: 'test' });
+      if (claim.body.assetId !== assetId) throw new Error(`expected to claim the new job, got ${claim.status} ${JSON.stringify(claim.body)}`);
       prefix = claim.body.outputPrefix;
       await writeOutputs(prefix);
       const done = await worker(`/${claim.body.jobId}/complete`, jobResult(claim.body.leaseToken));

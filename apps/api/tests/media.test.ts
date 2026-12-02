@@ -78,6 +78,16 @@ describe('processing jobs are retry-safe', () => {
     expect(again.body).toMatchObject({ jobId: q.jobId, created: false });
   });
 
+  it('can claim a new job at once even when the application clock is behind the database clock', async () => {
+    h.advance(-60);
+    try {
+      const q = await queued();
+      expect((await claim()).body.jobId).toBe(q.jobId);
+    } finally {
+      h.advance(60);
+    }
+  });
+
   it('gives one job to only one of many concurrent workers', async () => {
     await queued();
     const claims = await Promise.all(Array.from({ length: 5 }, claim));

@@ -13,11 +13,13 @@ import { revokeSessionsWithoutAccess } from '../entitlements/access';
 export const outputPrefix = (assetId: string, profileVersion: number) => `media/${assetId}/pv${profileVersion}`;
 
 /** Idempotent: one job per (asset, profile version), guaranteed by a unique index. */
-export async function enqueueJob(db: Queryable, assetId: string, profileVersion: number) {
-  const created = await one(db, 'INSERT INTO processing_jobs(asset_id,profile_version) VALUES ($1,$2) ON CONFLICT (asset_id,profile_version) DO NOTHING RETURNING id, status', [
-    assetId,
-    profileVersion,
-  ]);
+export async function enqueueJob(db: Queryable, assetId: string, profileVersion: number, now: Date) {
+  // run_after comes from the application clock, the same one claimJob compares against.
+  const created = await one(
+    db,
+    'INSERT INTO processing_jobs(asset_id,profile_version,run_after) VALUES ($1,$2,$3) ON CONFLICT (asset_id,profile_version) DO NOTHING RETURNING id, status',
+    [assetId, profileVersion, now],
+  );
   if (created) return { jobId: created.id as string, status: created.status as string, created: true };
   const existing = await one(db, 'SELECT id, status FROM processing_jobs WHERE asset_id=$1 AND profile_version=$2', [assetId, profileVersion]);
   return { jobId: existing!.id as string, status: existing!.status as string, created: false };
