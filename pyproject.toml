@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["apps/media-worker", "apps/recommendations"]
+testpaths = ["apps/media-worker/tests", "apps/recommendations/tests"]
+
+[tool.ruff]
+line-length = 180
+exclude = [".venv", ".local", ".tools", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

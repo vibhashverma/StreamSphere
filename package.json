@@ -1,0 +1,36 @@
+{
+  "name": "streamsphere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video content, playback entitlements and subscription platform (educational assessment project)",
+  "workspaces": [
+    "packages/*",
+    "apps/api",
+    "apps/edge",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:migrate": "npm run migrate -w apps/api",
+    "db:seed": "npm run seed -w apps/api",
+    "stack": "node scripts/stack.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages scripts --max-warnings 0",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\"",
+    "format": "prettier --write \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\"",
+    "test": "npm run test --workspaces --if-present",
+    "test:py": "node scripts/py.mjs -m pytest apps/media-worker/tests apps/recommendations/tests -q",
+    "build": "npm run build -w apps/web",
+    "openapi": "npm run openapi -w apps/api",
+    "lint:py": "node scripts/py.mjs -m ruff check apps media"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.74.0"
+  }
+}

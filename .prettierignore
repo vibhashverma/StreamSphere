@@ -1,0 +1,6 @@
+node_modules
+.next
+.local
+.venv
+coverage
+apps/web/next-env.d.ts
