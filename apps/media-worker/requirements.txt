@@ -1,0 +1,4 @@
+pydantic==2.14.4
+httpx==0.29.0
+imageio-ffmpeg==0.8.2
+boto3==1.44.18

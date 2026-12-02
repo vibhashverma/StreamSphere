@@ -1,0 +1,19 @@
+{
+  "1": {
+    "description": "Initial H.264/AAC ladder, 4 second MPEG-TS segments",
+    "segmentSeconds": 4,
+    "renditions": [
+      { "name": "240p", "height": 240, "videoKbps": 400, "audioKbps": 64 },
+      { "name": "480p", "height": 480, "videoKbps": 1000, "audioKbps": 96 },
+      { "name": "720p", "height": 720, "videoKbps": 2500, "audioKbps": 128 }
+    ]
+  },
+  "2": {
+    "description": "Lower bitrate ladder for constrained networks",
+    "segmentSeconds": 4,
+    "renditions": [
+      { "name": "360p", "height": 360, "videoKbps": 600, "audioKbps": 96 },
+      { "name": "720p", "height": 720, "videoKbps": 1800, "audioKbps": 128 }
+    ]
+  }
+}
