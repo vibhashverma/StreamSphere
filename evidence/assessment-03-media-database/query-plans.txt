@@ -1,0 +1,142 @@
+EXPLAIN ANALYZE on the small seeded local database. With tables this small the planner may choose sequential
+scans; the second plan of each pair disables them to show whether an index can serve the query. This is not a load test.
+
+== Live sessions of a user (stream limit) (enable_seqscan=on)
+Seq Scan on playback_sessions (actual time=0.035..0.035 rows=0.00 loops=1)
+  Filter: ((status = ANY ('{authorized,active}'::text[])) AND (user_id = (InitPlan 1).col1))
+  Rows Removed by Filter: 25
+  Buffers: shared hit=1
+  InitPlan 1
+    ->  Limit (never executed)
+          ->  Seq Scan on users (never executed)
+Planning:
+  Buffers: shared hit=119
+Planning Time: 5.670 ms
+Execution Time: 0.057 ms
+
+== Live sessions of a user (stream limit) (enable_seqscan=off)
+Index Scan using sessions_live on playback_sessions (actual time=0.154..0.154 rows=0.00 loops=1)
+  Index Cond: (user_id = (InitPlan 1).col1)
+  Index Searches: 1
+  Buffers: shared hit=3
+  InitPlan 1
+    ->  Limit (actual time=0.141..0.141 rows=1.00 loops=1)
+          Buffers: shared hit=2
+          ->  Index Only Scan using users_pkey on users (actual time=0.140..0.140 rows=1.00 loops=1)
+                Heap Fetches: 1
+                Index Searches: 1
+                Buffers: shared hit=2
+Planning Time: 0.205 ms
+Execution Time: 0.174 ms
+
+== Next claimable job (enable_seqscan=on)
+Limit (actual time=0.041..0.042 rows=0.00 loops=1)
+  Buffers: shared hit=5
+  ->  Sort (actual time=0.041..0.041 rows=0.00 loops=1)
+        Sort Key: run_after
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=5
+        ->  Bitmap Heap Scan on processing_jobs (actual time=0.028..0.028 rows=0.00 loops=1)
+              Recheck Cond: (status = ANY ('{queued,running}'::text[]))
+              Filter: (((status = 'queued'::text) AND (run_after <= now())) OR ((status = 'running'::text) AND (lease_expires_at <= now())))
+              Heap Blocks: exact=1
+              Buffers: shared hit=2
+              ->  Bitmap Index Scan on jobs_claimable (actual time=0.007..0.008 rows=16.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=86
+Planning Time: 4.465 ms
+Execution Time: 0.065 ms
+
+== Next claimable job (enable_seqscan=off)
+Limit (actual time=0.028..0.029 rows=0.00 loops=1)
+  Buffers: shared hit=2
+  ->  Sort (actual time=0.028..0.028 rows=0.00 loops=1)
+        Sort Key: run_after
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2
+        ->  Bitmap Heap Scan on processing_jobs (actual time=0.024..0.024 rows=0.00 loops=1)
+              Recheck Cond: (status = ANY ('{queued,running}'::text[]))
+              Filter: (((status = 'queued'::text) AND (run_after <= now())) OR ((status = 'running'::text) AND (lease_expires_at <= now())))
+              Heap Blocks: exact=1
+              Buffers: shared hit=2
+              ->  Bitmap Index Scan on jobs_claimable (actual time=0.008..0.008 rows=16.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=1
+Planning Time: 0.159 ms
+Execution Time: 0.054 ms
+
+== Watch history of a user (enable_seqscan=on)
+Limit (actual time=0.054..0.055 rows=0.00 loops=1)
+  Buffers: shared hit=2
+  InitPlan 1
+    ->  Limit (actual time=0.010..0.010 rows=1.00 loops=1)
+          Buffers: shared hit=1
+          ->  Seq Scan on users (actual time=0.009..0.009 rows=1.00 loops=1)
+                Buffers: shared hit=1
+  ->  Sort (actual time=0.053..0.054 rows=0.00 loops=1)
+        Sort Key: watch_history.updated_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2
+        ->  Seq Scan on watch_history (actual time=0.049..0.049 rows=0.00 loops=1)
+              Filter: (user_id = (InitPlan 1).col1)
+              Rows Removed by Filter: 59
+              Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=74
+Planning Time: 3.850 ms
+Execution Time: 0.082 ms
+
+== Watch history of a user (enable_seqscan=off)
+Limit (actual time=0.031..0.031 rows=0.00 loops=1)
+  Buffers: shared hit=3
+  InitPlan 1
+    ->  Limit (actual time=0.013..0.013 rows=1.00 loops=1)
+          Buffers: shared hit=2
+          ->  Index Only Scan using users_pkey on users (actual time=0.013..0.013 rows=1.00 loops=1)
+                Heap Fetches: 1
+                Index Searches: 1
+                Buffers: shared hit=2
+  ->  Index Scan using history_user on watch_history (actual time=0.030..0.030 rows=0.00 loops=1)
+        Index Cond: (user_id = (InitPlan 1).col1)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.176 ms
+Execution Time: 0.056 ms
+
+== Entitled tier of a user (enable_seqscan=on)
+Aggregate (actual time=0.034..0.035 rows=1.00 loops=1)
+  Buffers: shared hit=2
+  InitPlan 1
+    ->  Limit (actual time=0.019..0.019 rows=1.00 loops=1)
+          Buffers: shared hit=1
+          ->  Seq Scan on users (actual time=0.018..0.018 rows=1.00 loops=1)
+                Buffers: shared hit=1
+  ->  Index Scan using entitlements_user on entitlements (actual time=0.032..0.032 rows=0.00 loops=1)
+        Index Cond: (user_id = (InitPlan 1).col1)
+        Filter: (valid_until > now())
+        Index Searches: 1
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=55
+Planning Time: 3.632 ms
+Execution Time: 0.071 ms
+
+== Entitled tier of a user (enable_seqscan=off)
+Aggregate (actual time=0.056..0.057 rows=1.00 loops=1)
+  Buffers: shared hit=4
+  InitPlan 1
+    ->  Limit (actual time=0.024..0.024 rows=1.00 loops=1)
+          Buffers: shared hit=2
+          ->  Index Only Scan using users_pkey on users (actual time=0.022..0.023 rows=1.00 loops=1)
+                Heap Fetches: 1
+                Index Searches: 1
+                Buffers: shared hit=2
+  ->  Index Scan using entitlements_user on entitlements (actual time=0.051..0.052 rows=1.00 loops=1)
+        Index Cond: (user_id = (InitPlan 1).col1)
+        Filter: (valid_until > now())
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning Time: 0.382 ms
+Execution Time: 0.117 ms

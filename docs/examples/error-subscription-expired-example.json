@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/playback/authorize",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN",
+      "idempotency-key": "example-key-0002"
+    },
+    "body": {
+      "titleId": "3a180bf0-ccec-48b4-86b4-b0b6e43a5a2b"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "subscription_expired",
+        "message": "Your subscription has ended. Renew to keep watching",
+        "requestId": "1bea04b4-0033-4960-9955-69be3f9ba1ae"
+      }
+    }
+  }
+}

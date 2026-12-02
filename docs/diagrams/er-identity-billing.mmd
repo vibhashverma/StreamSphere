@@ -1,0 +1,71 @@
+erDiagram
+  users {
+    uuid id PK
+    text status
+  }
+  user_roles {
+    uuid user_id PK
+    text role PK
+  }
+  roles {
+    text name PK
+  }
+  role_permissions {
+    text role PK
+    text permission PK
+  }
+  permissions {
+    text name PK
+  }
+  devices {
+    uuid id PK
+    uuid user_id FK
+  }
+  refresh_tokens {
+    uuid id PK
+    uuid user_id FK
+    uuid device_id FK
+  }
+  plans {
+    uuid id PK
+  }
+  device_policies {
+    uuid id PK
+    uuid plan_id FK
+  }
+  subscriptions {
+    uuid id PK
+    uuid user_id FK
+    uuid plan_id FK
+    text status
+  }
+  subscription_events {
+    int8 id PK
+    uuid subscription_id FK
+  }
+  entitlements {
+    uuid id PK
+    uuid user_id FK
+    uuid subscription_id FK
+  }
+  payments {
+    uuid id PK
+    uuid user_id FK
+    uuid subscription_id FK
+    text status
+  }
+  plans |o--o{ device_policies : "plan_id"
+  users ||--o{ devices : "user_id"
+  subscriptions ||--o{ entitlements : "subscription_id"
+  users ||--o{ entitlements : "user_id"
+  subscriptions ||--o{ payments : "subscription_id"
+  users ||--o{ payments : "user_id"
+  devices ||--o{ refresh_tokens : "device_id"
+  users ||--o{ refresh_tokens : "user_id"
+  permissions ||--o{ role_permissions : "permission"
+  roles ||--o{ role_permissions : "role"
+  subscriptions ||--o{ subscription_events : "subscription_id"
+  plans ||--o{ subscriptions : "plan_id"
+  users ||--o{ subscriptions : "user_id"
+  roles ||--o{ user_roles : "role"
+  users ||--o{ user_roles : "user_id"

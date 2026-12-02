@@ -1,0 +1,77 @@
+erDiagram
+  titles {
+    uuid id PK
+    uuid parent_id FK
+    text status
+  }
+  metadata_versions {
+    uuid title_id PK
+    int4 version PK
+    uuid created_by FK
+  }
+  categories {
+    uuid id PK
+  }
+  title_categories {
+    uuid title_id PK
+    uuid category_id PK
+  }
+  genres {
+    uuid id PK
+  }
+  title_genres {
+    uuid title_id PK
+    uuid genre_id PK
+  }
+  availability_windows {
+    uuid id PK
+    uuid title_id FK
+  }
+  media_assets {
+    uuid id PK
+    uuid title_id FK
+    text status
+    uuid created_by FK
+  }
+  source_uploads {
+    uuid id PK
+    uuid asset_id FK
+    text status
+  }
+  upload_chunks {
+    uuid upload_id PK
+    int4 idx PK
+  }
+  processing_jobs {
+    uuid id PK
+    uuid asset_id FK
+    text status
+  }
+  job_attempts {
+    uuid job_id PK
+    int4 attempt PK
+  }
+  renditions {
+    uuid asset_id PK
+    int4 profile_version PK
+    text name PK
+  }
+  thumbnails {
+    uuid asset_id PK
+    int4 profile_version PK
+    int4 idx PK
+  }
+  titles ||--o{ availability_windows : "title_id"
+  processing_jobs ||--o{ job_attempts : "job_id"
+  titles ||--o{ media_assets : "title_id"
+  titles ||--o{ metadata_versions : "title_id"
+  media_assets ||--o{ processing_jobs : "asset_id"
+  media_assets ||--o{ renditions : "asset_id"
+  media_assets ||--o{ source_uploads : "asset_id"
+  media_assets ||--o{ thumbnails : "asset_id"
+  categories ||--o{ title_categories : "category_id"
+  titles ||--o{ title_categories : "title_id"
+  genres ||--o{ title_genres : "genre_id"
+  titles ||--o{ title_genres : "title_id"
+  titles |o--o{ titles : "parent_id"
+  source_uploads ||--o{ upload_chunks : "upload_id"

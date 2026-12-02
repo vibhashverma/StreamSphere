@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant B as Player
+  participant A as API
+  participant DB as PostgreSQL
+  participant E as Edge
+  B->>A: POST /playback/authorize (Idempotency-Key)
+  A->>DB: BEGIN, lock user row
+  A->>DB: check entitlement, window, asset, devices, streams
+  A->>DB: insert session, COMMIT
+  A-->>B: token (120 s) bound to session and device key
+  B->>E: GET /media/t/{token}/master.m3u8 + X-Device-Key
+  E->>E: signature, expiry, path scope, device key
+  E->>A: introspect session (reused at most 1 s)
+  A->>DB: session live and still entitled?
+  E-->>B: playlist and segments, or 403
+  loop every heartbeat interval
+    B->>A: POST heartbeat
+    A->>DB: re-check entitlement
+    A-->>B: fresh token, or refusal that stops the player
+  end
+  B->>A: PUT progress (position, seq)
+  B->>A: DELETE session

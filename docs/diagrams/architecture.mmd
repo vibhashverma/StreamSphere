@@ -1,0 +1,15 @@
+flowchart LR
+  B["Browser<br/>Next.js UI + hls.js"] -->|"/api/*"| W["Web :3600"]
+  B -->|"/media/t/token/..."| W
+  W --> A["API :4600<br/>Express"]
+  W --> E["Edge :4610<br/>CDN MOCK + token verifier"]
+  E -->|"session introspection"| A
+  A --> P[("PostgreSQL<br/>system of record")]
+  A --> C[("Redis, or in-process fallback")]
+  A -->|"service token"| R["Recommendations :8600<br/>FastAPI"]
+  A --> M["E-mail outbox<br/>file sink MOCK"]
+  S["Payment sandbox MOCK"] -->|"signed webhook"| A
+  K["Media worker<br/>Python + FFmpeg"] -->|"lease / heartbeat / complete"| A
+  K --> O[("Private object storage<br/>filesystem or S3")]
+  E --> O
+  A --> O

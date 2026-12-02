@@ -1,0 +1,17 @@
+flowchart TD
+  ED["Content editor"] -->|"metadata, window, plan tier"| API["Express API"]
+  OPS["Media operations"] -->|"chunked upload + checksums"| API
+  API -->|"source object"| ST[("Private storage")]
+  API -->|"job row"| DB[("PostgreSQL")]
+  WK["Media worker"] -->|"claim lease"| API
+  WK -->|"read source, write staging, promote"| ST
+  WK -->|"result + lease token"| API
+  API -->|"renditions, thumbnails, asset ready"| DB
+  ED -->|"publish (database guard)"| API
+  V["Viewer"] -->|"authorise playback"| API
+  API -->|"signed token"| V
+  V -->|"media request + device key"| EDGE["Edge verifier"]
+  EDGE -->|"is the session still entitled?"| API
+  EDGE -->|"read object"| ST
+  PAY["Payment sandbox"] -->|"signed event"| API
+  API -->|"watch history (pseudonymised)"| REC["FastAPI ranking and analytics"]

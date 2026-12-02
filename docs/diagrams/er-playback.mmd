@@ -1,0 +1,64 @@
+erDiagram
+  users {
+    uuid id PK
+    text status
+  }
+  devices {
+    uuid id PK
+    uuid user_id FK
+  }
+  titles {
+    uuid id PK
+    uuid parent_id FK
+    text status
+  }
+  media_assets {
+    uuid id PK
+    uuid title_id FK
+    text status
+    uuid created_by FK
+  }
+  playback_sessions {
+    uuid id PK
+    uuid user_id FK
+    uuid device_id FK
+    uuid title_id FK
+    uuid asset_id FK
+    text status
+  }
+  watch_progress {
+    uuid user_id PK
+    uuid title_id PK
+    uuid device_id FK
+  }
+  watch_history {
+    int8 id PK
+    uuid user_id FK
+    uuid title_id FK
+    uuid session_id FK
+  }
+  playlists {
+    uuid id PK
+    uuid user_id FK
+  }
+  playlist_items {
+    uuid playlist_id PK
+    uuid title_id PK
+  }
+  users ||--o{ devices : "user_id"
+  users |o--o{ media_assets : "created_by"
+  titles ||--o{ media_assets : "title_id"
+  media_assets ||--o{ playback_sessions : "asset_id"
+  devices ||--o{ playback_sessions : "device_id"
+  titles ||--o{ playback_sessions : "title_id"
+  users ||--o{ playback_sessions : "user_id"
+  playlists ||--o{ playlist_items : "playlist_id"
+  titles ||--o{ playlist_items : "title_id"
+  users ||--o{ playlists : "user_id"
+  titles |o--o{ titles : "parent_id"
+  playback_sessions |o--o{ watch_history : "session_id"
+  titles ||--o{ watch_history : "title_id"
+  users ||--o{ watch_history : "user_id"
+  devices |o--o{ watch_progress : "device_id"
+  titles ||--o{ watch_progress : "title_id"
+  users ||--o{ watch_progress : "user_id"

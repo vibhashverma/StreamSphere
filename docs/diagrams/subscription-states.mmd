@@ -1,0 +1,18 @@
+stateDiagram-v2
+  [*] --> pending
+  pending --> active: payment succeeded
+  pending --> failed: payment failed
+  pending --> cancelled: checkout abandoned
+  pending --> refunded
+  active --> active: renewal paid
+  active --> grace: renewal failed
+  grace --> active: payment recovered
+  active --> expired: period lapsed
+  grace --> expired: grace ended
+  expired --> grace: audited support action
+  active --> cancelled
+  grace --> cancelled
+  active --> refunded
+  grace --> refunded
+  expired --> refunded
+  cancelled --> refunded

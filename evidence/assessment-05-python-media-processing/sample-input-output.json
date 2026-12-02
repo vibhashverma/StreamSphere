@@ -1,0 +1,58 @@
+{
+  "note": "Read from the local database after the real worker processed synthetic clips",
+  "input": {
+    "filename": "aurora-test-pattern.mp4",
+    "sizeBytes": 8846553,
+    "profileVersion": 1
+  },
+  "output": {
+    "metadata": {
+      "durationMs": 44000,
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "h264",
+      "audioCodec": "aac"
+    },
+    "transcoder": "ffmpeg",
+    "renditions": [
+      {
+        "name": "240p",
+        "width": 426,
+        "height": 240,
+        "bitrate_kbps": 464,
+        "segment_count": 11
+      },
+      {
+        "name": "480p",
+        "width": 854,
+        "height": 480,
+        "bitrate_kbps": 1096,
+        "segment_count": 11
+      },
+      {
+        "name": "720p",
+        "width": 1280,
+        "height": 720,
+        "bitrate_kbps": 2628,
+        "segment_count": 11
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "outcome": "succeeded",
+        "error": null,
+        "log": "validated mov,mp4,m4a,3gp,3g2,mj2 1280x720 h264 44000 ms\nffmpeg rendition 240p: 11 segments\nffmpeg rendition 480p: 11 segments\nffmpeg rendition 720p: 11 segments\n3 thumbnails\npromoted"
+      }
+    ]
+  },
+  "rejectedInput": [
+    {
+      "filename": "truncated.mp4",
+      "status": "failed",
+      "attempt": 1,
+      "outcome": "failed",
+      "error": "the file is truncated or corrupt"
+    }
+  ]
+}

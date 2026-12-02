@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> queued
+  queued --> running: worker leases the job
+  running --> succeeded: outputs verified and promoted
+  running --> queued: transient failure (backoff)
+  running --> running: lease expired, another worker takes over
+  running --> failed: permanent failure (invalid media)
+  running --> dead: attempts exhausted
+  queued --> cancelled: operator
+  running --> cancelled: operator
+  failed --> queued: audited retry
+  dead --> queued: audited retry
+  cancelled --> queued: audited retry

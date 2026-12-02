@@ -1,0 +1,381 @@
+erDiagram
+  audit_logs {
+    int8 id PK
+    uuid actor_id
+    arr_text actor_roles
+    text action
+    text entity_type
+    text entity_id
+    text reason
+    jsonb detail
+    text request_id
+    timestamptz created_at
+  }
+  availability_windows {
+    uuid id PK
+    uuid title_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+  }
+  categories {
+    uuid id PK
+    text slug
+    text name
+  }
+  device_policies {
+    uuid id PK
+    uuid plan_id FK
+    int4 max_devices
+    int4 max_streams
+    int4 session_timeout_seconds
+    int4 heartbeat_seconds
+  }
+  devices {
+    uuid id PK
+    uuid user_id FK
+    text name
+    text platform
+    text key_hash
+    timestamptz created_at
+    timestamptz last_seen_at
+    timestamptz revoked_at
+    timestamptz playback_registered_at
+  }
+  email_outbox {
+    uuid id PK
+    text to_address
+    text subject
+    text body
+    text status
+    int4 attempts
+    timestamptz next_attempt_at
+    text last_error
+    text dedupe_key
+    timestamptz created_at
+  }
+  entitlements {
+    uuid id PK
+    uuid user_id FK
+    uuid subscription_id FK
+    int4 tier
+    timestamptz valid_from
+    timestamptz valid_until
+    timestamptz revoked_at
+    timestamptz updated_at
+  }
+  genres {
+    uuid id PK
+    text slug
+    text name
+  }
+  idempotency_keys {
+    uuid user_id PK
+    text route PK
+    text key PK
+    bpchar request_hash
+    int4 status_code
+    jsonb response
+    timestamptz created_at
+  }
+  job_attempts {
+    uuid job_id PK
+    int4 attempt PK
+    text worker
+    timestamptz started_at
+    timestamptz finished_at
+    text outcome
+    text error
+    text log
+  }
+  media_assets {
+    uuid id PK
+    uuid title_id FK
+    text status
+    int4 profile_version
+    bool is_active
+    int4 duration_ms
+    int4 width
+    int4 height
+    text video_codec
+    text audio_codec
+    text output_prefix
+    text transcoder
+    text failure_reason
+    uuid created_by FK
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  metadata_versions {
+    uuid title_id PK
+    int4 version PK
+    text name
+    text synopsis
+    int4 release_year
+    text content_rating
+    text language
+    bool editorial_pick
+    uuid created_by FK
+    timestamptz created_at
+  }
+  notifications {
+    uuid id PK
+    uuid user_id FK
+    text type
+    text title
+    text body
+    text dedupe_key
+    timestamptz read_at
+    timestamptz created_at
+  }
+  payment_webhook_events {
+    text event_id PK
+    text type
+    text provider_ref
+    int8 seq
+    text outcome
+    timestamptz received_at
+  }
+  payments {
+    uuid id PK
+    uuid user_id FK
+    uuid subscription_id FK
+    int4 amount_minor
+    bpchar currency
+    text kind
+    text status
+    text provider_ref
+    timestamptz created_at
+  }
+  permissions {
+    text name PK
+  }
+  plans {
+    uuid id PK
+    text code
+    text name
+    int4 tier
+    int4 price_minor
+    bpchar currency
+    int4 period_days
+    bool active
+  }
+  playback_sessions {
+    uuid id PK
+    uuid user_id FK
+    uuid device_id FK
+    uuid title_id FK
+    uuid asset_id FK
+    text status
+    timestamptz started_at
+    timestamptz last_heartbeat_at
+    timestamptz expires_at
+    timestamptz ended_at
+    text end_reason
+    text request_key
+  }
+  playlist_items {
+    uuid playlist_id PK
+    uuid title_id PK
+    int4 position
+    timestamptz added_at
+  }
+  playlists {
+    uuid id PK
+    uuid user_id FK
+    text name
+    timestamptz created_at
+  }
+  processing_jobs {
+    uuid id PK
+    uuid asset_id FK
+    int4 profile_version
+    text status
+    int4 attempts
+    int4 max_attempts
+    timestamptz run_after
+    uuid lease_token
+    text lease_owner
+    timestamptz lease_expires_at
+    text last_error
+    uuid completed_lease
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  refresh_tokens {
+    uuid id PK
+    uuid user_id FK
+    uuid family_id
+    uuid device_id FK
+    text token_hash
+    timestamptz expires_at
+    timestamptz rotated_at
+    timestamptz revoked_at
+    timestamptz created_at
+  }
+  renditions {
+    uuid asset_id PK
+    int4 profile_version PK
+    text name PK
+    int4 width
+    int4 height
+    int4 bitrate_kbps
+    text playlist_key
+    int4 segment_count
+  }
+  role_permissions {
+    text role PK
+    text permission PK
+  }
+  roles {
+    text name PK
+  }
+  source_uploads {
+    uuid id PK
+    uuid asset_id FK
+    text filename
+    int8 size_bytes
+    bpchar sha256
+    int4 chunk_size
+    int4 total_chunks
+    text status
+    text storage_key
+    timestamptz expires_at
+    timestamptz created_at
+  }
+  subscription_events {
+    int8 id PK
+    uuid subscription_id FK
+    text type
+    text from_status
+    text to_status
+    text actor
+    jsonb detail
+    timestamptz created_at
+  }
+  subscriptions {
+    uuid id PK
+    uuid user_id FK
+    uuid plan_id FK
+    text status
+    timestamptz current_period_end
+    timestamptz grace_until
+    bool cancel_at_period_end
+    text provider_ref
+    int8 last_provider_seq
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  thumbnails {
+    uuid asset_id PK
+    int4 profile_version PK
+    int4 idx PK
+    text storage_key
+  }
+  title_categories {
+    uuid title_id PK
+    uuid category_id PK
+  }
+  title_genres {
+    uuid title_id PK
+    uuid genre_id PK
+  }
+  titles {
+    uuid id PK
+    text slug
+    text kind
+    uuid parent_id FK
+    int4 season_number
+    int4 episode_number
+    text status
+    int4 min_tier
+    int4 current_version
+    timestamptz published_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  upload_chunks {
+    uuid upload_id PK
+    int4 idx PK
+    int4 size_bytes
+    bpchar sha256
+  }
+  user_roles {
+    uuid user_id PK
+    text role PK
+  }
+  users {
+    uuid id PK
+    text email
+    text password_hash
+    text display_name
+    text status
+    timestamptz created_at
+  }
+  watch_history {
+    int8 id PK
+    uuid user_id FK
+    uuid title_id FK
+    uuid session_id FK
+    int4 watched_ms
+    bool completed
+    text platform
+    timestamptz started_at
+    timestamptz updated_at
+  }
+  watch_progress {
+    uuid user_id PK
+    uuid title_id PK
+    int4 position_ms
+    int4 duration_ms
+    bool completed
+    timestamptz session_started_at
+    int4 seq
+    uuid device_id FK
+    timestamptz updated_at
+  }
+  titles ||--o{ availability_windows : "title_id"
+  plans |o--o{ device_policies : "plan_id"
+  users ||--o{ devices : "user_id"
+  subscriptions ||--o{ entitlements : "subscription_id"
+  users ||--o{ entitlements : "user_id"
+  users ||--o{ idempotency_keys : "user_id"
+  processing_jobs ||--o{ job_attempts : "job_id"
+  users |o--o{ media_assets : "created_by"
+  titles ||--o{ media_assets : "title_id"
+  users |o--o{ metadata_versions : "created_by"
+  titles ||--o{ metadata_versions : "title_id"
+  users ||--o{ notifications : "user_id"
+  subscriptions ||--o{ payments : "subscription_id"
+  users ||--o{ payments : "user_id"
+  media_assets ||--o{ playback_sessions : "asset_id"
+  devices ||--o{ playback_sessions : "device_id"
+  titles ||--o{ playback_sessions : "title_id"
+  users ||--o{ playback_sessions : "user_id"
+  playlists ||--o{ playlist_items : "playlist_id"
+  titles ||--o{ playlist_items : "title_id"
+  users ||--o{ playlists : "user_id"
+  media_assets ||--o{ processing_jobs : "asset_id"
+  devices ||--o{ refresh_tokens : "device_id"
+  users ||--o{ refresh_tokens : "user_id"
+  media_assets ||--o{ renditions : "asset_id"
+  permissions ||--o{ role_permissions : "permission"
+  roles ||--o{ role_permissions : "role"
+  media_assets ||--o{ source_uploads : "asset_id"
+  subscriptions ||--o{ subscription_events : "subscription_id"
+  plans ||--o{ subscriptions : "plan_id"
+  users ||--o{ subscriptions : "user_id"
+  media_assets ||--o{ thumbnails : "asset_id"
+  categories ||--o{ title_categories : "category_id"
+  titles ||--o{ title_categories : "title_id"
+  genres ||--o{ title_genres : "genre_id"
+  titles ||--o{ title_genres : "title_id"
+  titles |o--o{ titles : "parent_id"
+  source_uploads ||--o{ upload_chunks : "upload_id"
+  roles ||--o{ user_roles : "role"
+  users ||--o{ user_roles : "user_id"
+  playback_sessions |o--o{ watch_history : "session_id"
+  titles ||--o{ watch_history : "title_id"
+  users ||--o{ watch_history : "user_id"
+  devices |o--o{ watch_progress : "device_id"
+  titles ||--o{ watch_progress : "title_id"
+  users ||--o{ watch_progress : "user_id"
