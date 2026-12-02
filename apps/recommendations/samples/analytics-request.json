@@ -1,0 +1,7 @@
+{
+  "events": [
+    { "titleId": "t1", "title": "Aurora Test Pattern", "viewer": "v1", "watchedMs": 40000, "completed": true, "platform": "web", "startedAt": "2026-05-30T10:00:00Z" },
+    { "titleId": "t1", "title": "Aurora Test Pattern", "viewer": "v2", "watchedMs": 20000, "completed": false, "platform": "tv", "startedAt": "2026-05-31T11:00:00Z" },
+    { "titleId": "t2", "title": "Fractal Voyage", "viewer": "v1", "watchedMs": 24000, "completed": true, "platform": "web", "startedAt": "2026-05-31T12:00:00Z" }
+  ]
+}
