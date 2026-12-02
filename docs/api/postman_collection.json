@@ -1,0 +1,1460 @@
+{
+  "info": {
+    "name": "StreamSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4600"
+    },
+    {
+      "key": "accessToken",
+      "value": "paste-from-login-response"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "description": "Create a viewer account\n\nAuthentication: public.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"viewer@example.test\",\n  \"password\": \"example\",\n  \"displayName\": \"example\",\n  \"device\": {\n    \"name\": \"example\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Sign in and bind the login to a device\n\nAuthentication: public.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"viewer@example.test\",\n  \"password\": \"example\",\n  \"device\": {\n    \"name\": \"example\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "description": "Rotate the refresh cookie and get a new access token; reuse of a rotated token revokes the login\n\nAuthentication: public."
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "description": "Revoke this login and end its playback sessions\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/me",
+            "description": "Current user, roles and permissions\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /auth/step-up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/step-up",
+            "description": "Re-enter the password to get a 5 minute token for protected admin operations\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"example\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "GET /catalog/titles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/titles",
+            "description": "Browse and search published, currently available titles\n\nAuthentication: user. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /catalog/home",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/home",
+            "description": "Home rails: new releases and one rail per category\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "GET /catalog/taxonomy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/taxonomy",
+            "description": "Categories and genres\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "GET /catalog/titles/:slug",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/titles/{{slug}}",
+            "description": "Title detail with episodes and my access decision\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /editor/categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/categories",
+            "description": "Add a category\n\nAuthentication: user. Requires permission `catalog:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"example\",\n  \"name\": \"example\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metadata",
+      "item": [
+        {
+          "name": "GET /editor/titles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles",
+            "description": "All titles in every state\n\nAuthentication: user. Requires permission `catalog:write`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /editor/titles/:titleId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}",
+            "description": "Title with metadata version history, windows and asset readiness\n\nAuthentication: user. Requires permission `catalog:write`."
+          }
+        },
+        {
+          "name": "POST /editor/titles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles",
+            "description": "Create a draft title\n\nAuthentication: user. Requires permission `catalog:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"example\",\n  \"slug\": \"example\",\n  \"kind\": \"movie\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /editor/titles/:titleId/metadata",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}/metadata",
+            "description": "Save a new metadata version (optimistic concurrency on baseVersion)\n\nAuthentication: user. Requires permission `catalog:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"example\",\n  \"baseVersion\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /editor/titles/:titleId/availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}/availability",
+            "description": "Replace availability windows; sessions outside the new windows are revoked\n\nAuthentication: user. Requires permission `catalog:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"windows\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /editor/titles/:titleId/requirements",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}/requirements",
+            "description": "Set the minimum plan tier (0 = free)\n\nAuthentication: user. Requires permission `catalog:write`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minTier\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /editor/titles/:titleId/publish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}/publish",
+            "description": "Publish; refused until renditions are ready and a window exists (enforced by a database trigger too)\n\nAuthentication: user. Requires permission `catalog:write`."
+          }
+        },
+        {
+          "name": "POST /editor/titles/:titleId/unpublish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/editor/titles/{{titleId}}/unpublish",
+            "description": "Unpublish and revoke every live session for the title\n\nAuthentication: user. Requires permission `catalog:write`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "POST /media/uploads",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/uploads",
+            "description": "Create a media asset and a resumable chunked upload for it\n\nAuthentication: user. Requires permission `media:operate`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titleId\": \"00000000-0000-4000-8000-000000000000\",\n  \"filename\": \"example\",\n  \"sizeBytes\": 1,\n  \"sha256\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /media/uploads/:uploadId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/uploads/{{uploadId}}",
+            "description": "Upload state and received chunk indexes, used to resume\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "PUT /media/uploads/:uploadId/chunks/:index",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-chunk-sha256",
+                "value": "{{x-chunk-sha256}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/uploads/{{uploadId}}/chunks/{{index}}",
+            "description": "Send one chunk (raw body) with its SHA-256 in x-chunk-sha256; re-sending the same chunk is harmless\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "POST /media/uploads/:uploadId/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/uploads/{{uploadId}}/complete",
+            "description": "Verify size and checksum, store the source and enqueue exactly one processing job\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "GET /media/upload-targets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/upload-targets",
+            "description": "Titles that media can be uploaded to (names and states only)\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media assets",
+      "item": [
+        {
+          "name": "GET /media/assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/assets",
+            "description": "Assets with processing status\n\nAuthentication: user. Requires permission `media:operate`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /media/assets/:assetId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/assets/{{assetId}}",
+            "description": "Asset detail with renditions, thumbnails and jobs\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "GET /media/storage-health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/storage-health",
+            "description": "Object storage reachability and queue depth\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Processing",
+      "item": [
+        {
+          "name": "POST /media/assets/:assetId/jobs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/assets/{{assetId}}/jobs",
+            "description": "Reprocess with a rendition profile version; a duplicate request returns the existing job\n\nAuthentication: user. Requires permission `media:operate`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profileVersion\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /media/jobs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/jobs",
+            "description": "Processing jobs\n\nAuthentication: user. Requires permission `media:operate`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /media/jobs/:jobId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/jobs/{{jobId}}",
+            "description": "Job with its attempt history and logs\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "POST /media/jobs/:jobId/retry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/jobs/{{jobId}}/retry",
+            "description": "Re-queue a failed, dead or cancelled job\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        },
+        {
+          "name": "POST /media/jobs/:jobId/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/media/jobs/{{jobId}}/cancel",
+            "description": "Cancel a queued or running job; the worker loses its lease\n\nAuthentication: user. Requires permission `media:operate`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal (service to service)",
+      "item": [
+        {
+          "name": "POST /internal/jobs/claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{workerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/internal/jobs/claim",
+            "description": "Worker: lease the next runnable job (204 when there is none)\n\nAuthentication: worker.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /internal/jobs/:jobId/heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{workerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/internal/jobs/{{jobId}}/heartbeat",
+            "description": "Worker: extend the lease\n\nAuthentication: worker.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseToken\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /internal/jobs/:jobId/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{workerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/internal/jobs/{{jobId}}/complete",
+            "description": "Worker: publish verified outputs; repeating the call has no extra effect\n\nAuthentication: worker.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseToken\": \"00000000-0000-4000-8000-000000000000\",\n  \"transcoder\": \"ffmpeg\",\n  \"metadata\": {\n    \"durationMs\": 1,\n    \"width\": 1,\n    \"height\": 1,\n    \"videoCodec\": \"example\",\n    \"audioCodec\": \"example\"\n  },\n  \"renditions\": [],\n  \"thumbnailCount\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /internal/jobs/:jobId/fail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{workerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/internal/jobs/{{jobId}}/fail",
+            "description": "Worker: report a failure; retryable failures back off, then dead-letter\n\nAuthentication: worker.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseToken\": \"00000000-0000-4000-8000-000000000000\",\n  \"error\": \"example\",\n  \"retryable\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /internal/playback/introspect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{edgeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/internal/playback/introspect",
+            "description": "Edge verifier: is this session still entitled to media?\n\nAuthentication: edge.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playback",
+      "item": [
+        {
+          "name": "POST /playback/authorize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/playback/authorize",
+            "description": "Check entitlement, availability and device limits; create a session and a signed, short-lived manifest URL\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titleId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /playback/sessions/:sessionId/heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/playback/sessions/{{sessionId}}/heartbeat",
+            "description": "Keep the session alive and receive a renewed token, only while access still holds\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "DELETE /playback/sessions/:sessionId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/playback/sessions/{{sessionId}}",
+            "description": "Stop one of my sessions (from any of my devices)\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "GET /me/sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/sessions",
+            "description": "My active playback sessions\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Watch history",
+      "item": [
+        {
+          "name": "PUT /playback/sessions/:sessionId/progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/playback/sessions/{{sessionId}}/progress",
+            "description": "Idempotent progress sync; stale or out-of-order sequence numbers are not applied\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"positionMs\": 1,\n  \"seq\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /me/history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/history",
+            "description": "My watch history, newest first\n\nAuthentication: user. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /me/continue-watching",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/continue-watching",
+            "description": "Unfinished titles with the saved position\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "GET /me/devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/devices",
+            "description": "My devices\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "DELETE /me/devices/:deviceId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/devices/{{deviceId}}",
+            "description": "Sign a device out: revokes its login and playback sessions\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "GET /plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/plans",
+            "description": "List active plans with their device limits (prices in minor units)\n\nAuthentication: public."
+          }
+        },
+        {
+          "name": "GET /me/subscription",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/subscription",
+            "description": "My subscription and currently entitled tier\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /subscriptions/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscriptions/checkout",
+            "description": "Start a sandbox checkout for a new subscription\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planCode\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /subscriptions/renew",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscriptions/renew",
+            "description": "Start a sandbox renewal payment for the current subscription\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /subscriptions/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscriptions/cancel",
+            "description": "Cancel at period end, or immediately (ends playback at once)\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "POST /subscriptions/resume",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscriptions/resume",
+            "description": "Undo a scheduled cancellation\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment sandbox (mock)",
+      "item": [
+        {
+          "name": "POST /sandbox/payments/:paymentRef/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sandbox/payments/{{paymentRef}}/complete",
+            "description": "MOCK: the owner chooses the outcome; the sandbox then calls the signed webhook\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"succeed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /sandbox/subscriptions/:subscriptionId/simulate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sandbox/subscriptions/{{subscriptionId}}/simulate",
+            "description": "MOCK (non-production): staff simulate a refund, provider cancellation, failed renewal or lapse\n\nAuthentication: user. Requires permission `support:act`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"refund\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "POST /webhooks/payments",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/webhooks/payments",
+            "description": "Payment provider webhook; authenticated by the x-sandbox-signature HMAC header\n\nAuthentication: webhook."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        {
+          "name": "GET /me/playlists",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists",
+            "description": "My playlists with item counts\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /me/playlists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists",
+            "description": "Create a playlist\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /me/playlists/:playlistId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists/{{playlistId}}",
+            "description": "Playlist items in order, flagged when no longer available\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "POST /me/playlists/:playlistId/items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists/{{playlistId}}/items",
+            "description": "Append a title; duplicates are rejected\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titleId\": \"00000000-0000-4000-8000-000000000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /me/playlists/:playlistId/order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists/{{playlistId}}/order",
+            "description": "Reorder: send every title id in the new order\n\nAuthentication: user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titleIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /me/playlists/:playlistId/items/:titleId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists/{{playlistId}}/items/{{titleId}}",
+            "description": "Remove a title\n\nAuthentication: user."
+          }
+        },
+        {
+          "name": "DELETE /me/playlists/:playlistId",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/playlists/{{playlistId}}",
+            "description": "Delete a playlist\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "item": [
+        {
+          "name": "GET /me/recommendations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/recommendations",
+            "description": "Ranked, explainable suggestions; new users get popular and editorial picks\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "GET /analytics/viewing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/analytics/viewing",
+            "description": "Views, completion rate, watch time, top titles and device mix\n\nAuthentication: user. Requires permission `analytics:read`. limit/offset paginate list results."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "GET /me/notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/notifications",
+            "description": "My notifications\n\nAuthentication: user. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "POST /me/notifications/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/me/notifications/read",
+            "description": "Mark all as read\n\nAuthentication: user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscription support",
+      "item": [
+        {
+          "name": "GET /support/users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/support/users",
+            "description": "Find customers by e-mail or name\n\nAuthentication: user. Requires permission `subscriptions:read_any`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /support/users/:userId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/support/users/{{userId}}",
+            "description": "Subscription and entitlement timeline, sessions, devices and prior support actions (no card data exists)\n\nAuthentication: user. Requires permission `subscriptions:read_any`."
+          }
+        },
+        {
+          "name": "POST /support/users/:userId/actions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/support/users/{{userId}}/actions",
+            "description": "Documented support actions with a mandatory reason\n\nAuthentication: user. Requires permission `support:act`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"extend_grace\",\n  \"reason\": \"example\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "GET /admin/users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/users",
+            "description": "Users and roles\n\nAuthentication: user. Requires permission `admin:manage`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "PUT /admin/users/:userId/roles",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Step-Up",
+                "value": "{{X-Step-Up}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/users/{{userId}}/roles",
+            "description": "Replace a user’s roles (step-up required)\n\nAuthentication: user. Requires permission `admin:manage`. Protected operation: step-up token required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roles\": [],\n  \"reason\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/users/:userId/status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Step-Up",
+                "value": "{{X-Step-Up}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/users/{{userId}}/status",
+            "description": "Disable or enable an account; disabling revokes logins and sessions (step-up required)\n\nAuthentication: user. Requires permission `admin:manage`. Protected operation: step-up token required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\",\n  \"reason\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/device-policies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/device-policies",
+            "description": "Device and stream policies per plan\n\nAuthentication: user. Requires permission `admin:manage`."
+          }
+        },
+        {
+          "name": "PUT /admin/device-policies/:policyId",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Step-Up",
+                "value": "{{X-Step-Up}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/device-policies/{{policyId}}",
+            "description": "Change limits (step-up required)\n\nAuthentication: user. Requires permission `admin:manage`. Protected operation: step-up token required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxDevices\": 1,\n  \"maxStreams\": 1,\n  \"sessionTimeoutSeconds\": 15,\n  \"heartbeatSeconds\": 2,\n  \"reason\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /admin/plans/:planId",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Step-Up",
+                "value": "{{X-Step-Up}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/plans/{{planId}}",
+            "description": "Change a plan name, price (minor units) or availability (step-up required)\n\nAuthentication: user. Requires permission `admin:manage`. Protected operation: step-up token required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"example\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /admin/audit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/audit",
+            "description": "Append-only audit log\n\nAuthentication: user. Requires permission `audit:read`. limit/offset paginate list results."
+          }
+        },
+        {
+          "name": "GET /admin/overview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/overview",
+            "description": "System counters and dependency status\n\nAuthentication: user. Requires permission `admin:manage`."
+          }
+        }
+      ]
+    }
+  ]
+}
