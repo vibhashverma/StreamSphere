@@ -1,0 +1,7 @@
+Backup written 2026-12-02T20:52:14.275Z: .local\backups\evidence
+  database dump 124453 bytes, 38 tables
+  media objects 173; took 5835 ms
+Restored into scratch database: 38 tables, 553 rows, 3 triggers
+Checked 173 media object checksums and 6 ready assets
+Restore verification PASSED in 7045 ms
+exit 0

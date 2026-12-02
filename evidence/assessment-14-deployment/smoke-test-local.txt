@@ -1,0 +1,11 @@
+Smoke test of http://127.0.0.1:3600 at 2026-12-02T20:52:30.390Z
+PASS  web page served
+PASS  public API: plans
+PASS  protected API refuses anonymous calls
+PASS  sign in  (HTTP 200)
+PASS  catalog title  (HTTP 200)
+PASS  playback authorised  (HTTP 201)
+PASS  manifest served to the authorised device
+PASS  same link refused without the device key
+PASS  link refused after the session ends
+All checks passed
