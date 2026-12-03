@@ -7,7 +7,7 @@
 | Media pipeline and worker | pytest, real FFmpeg | `apps/media-worker/tests` | 25 together |
 | Recommendations | pytest + HTTPX test client | `apps/recommendations/tests` | with the above |
 | UI components | Vitest + React Testing Library | `apps/web/tests` | 11 |
-| End to end | Playwright in Google Chrome | `apps/web/e2e` | 4 |
+| End to end | Playwright in Google Chrome | `apps/web/e2e` | 5 |
 
 ## Required scenarios (Assessment 12)
 

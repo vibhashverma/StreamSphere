@@ -19,7 +19,8 @@ export function useAction<V = void>(run: (value: V) => Promise<unknown>, onDone?
     },
   });
 }
-export const send = (path: string, options: Options = {}) => api(path, { method: 'POST', ...options });
+/** A write request. POST unless a method is given; an explicitly `undefined` method must not turn it into a GET. */
+export const send = (path: string, options: Options = {}) => api(path, { ...options, method: options.method ?? 'POST' });
 
 export const Loading = ({ label = 'Loading' }: { label?: string }) => (
   <p role="status" className="animate-pulse py-8 text-center text-slate-400">

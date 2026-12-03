@@ -14,6 +14,7 @@
 - A new job could be unclaimable for a few milliseconds because two clocks decided when it was due.
 - Plan device and stream limits ignored the end of the paid period until a sweep ran.
 - The player took about two minutes to report a dead stream (now about a second when requests fail outright).
+- Publish and Unpublish in the content studio sent a GET and failed with "No such endpoint"; found while rehearsing the demonstration, now covered by a browser test.
 - Sandbox subscription lapse returned HTTP 500.
 - Retrying a failed job erased its attempt history.
 - Sign-in sessions failed to refresh when the site was opened through `127.0.0.1`.

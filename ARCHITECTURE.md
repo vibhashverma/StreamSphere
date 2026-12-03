@@ -79,6 +79,10 @@ stateDiagram-v2
   grace --> cancelled
   active --> refunded
   grace --> refunded
+  pending --> refunded
+  expired --> grace: audited support action
+  expired --> refunded
+  cancelled --> refunded
 ```
 
 The authoritative transition table is in `apps/api/src/modules/subscriptions/state.ts`.

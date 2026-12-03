@@ -104,6 +104,23 @@ test('shows a recoverable error when segments fail mid-stream', async ({ page, r
   await playing(page, 1);
 });
 
+test('content editors can publish and unpublish from the studio, and see why publishing is refused', async ({ page, request }) => {
+  await releaseDevices(request, 'editor@streamsphere.test');
+  await signIn(page, 'editor@streamsphere.test');
+
+  await page.goto('/studio');
+  await page.getByRole('link', { name: 'Unfinished Draft' }).click();
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.locator('main').getByRole('alert')).toContainText('Cannot publish');
+  await expect(page.getByText('No such endpoint')).toHaveCount(0);
+
+  await page.goto('/studio');
+  await page.getByRole('link', { name: 'Colour Bars' }).click();
+  await page.getByRole('button', { name: 'Unpublish' }).click();
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Unpublish' })).toBeVisible();
+});
+
 test('staff consoles load for their roles', async ({ browser }) => {
   for (const [email, path, heading, name] of [
     ['editor@streamsphere.test', '/studio', 'Content studio', 'content-studio'],
