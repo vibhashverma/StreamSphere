@@ -1,0 +1,28 @@
+$ npm run test -w apps/api -- tests/playback.test.ts --reporter=verbose
+captured 2026-12-03T08:26:05Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/playback.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/playback.test.ts > concurrent stream limit > never lets parallel starts exceed the plan limit 3026ms
+ ✓ tests/playback.test.ts > concurrent stream limit > frees the slot of a session that stopped sending heartbeats 395ms
+ ✓ tests/playback.test.ts > concurrent stream limit > limits playback devices but still lets the user sign in and remove one 419ms
+ ✓ tests/playback.test.ts > plan limits follow the paid period > drops to the free policy as soon as the period ends, before any sweep runs 392ms
+ ✓ tests/playback.test.ts > idempotent authorization > returns the same session for a retried request and re-checks entitlement 226ms
+ ✓ tests/playback.test.ts > progress synchronisation > ignores stale and out-of-order updates, including parallel ones 328ms
+ ✓ tests/playback.test.ts > progress synchronisation > resumes across devices; the newest session wins and the older one cannot overwrite it 515ms
+ ✓ tests/playback.test.ts > progress synchronisation > marks completion at 90% and starts a finished title from the beginning 306ms
+ ✓ tests/playback.test.ts > progress synchronisation > validates input 336ms
+ ✓ tests/playback.test.ts > subscription lifecycle > moves to grace on a failed renewal, then expires when grace ends 465ms
+ ✓ tests/playback.test.ts > subscription lifecycle > support can extend grace only with a reason, and the action is audited 366ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  13:55:54
+   Duration  11.21s (tests 75%, import 23%, transform 2%)
+
+
+exit 0

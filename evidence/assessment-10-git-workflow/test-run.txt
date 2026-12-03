@@ -1,0 +1,31 @@
+$ npm run test -w apps/api -- tests/api.test.ts -t "versions metadata" --reporter=verbose
+captured 2026-12-03T08:26:38Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/api.test.ts -t versions metadata --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ↓ tests/api.test.ts > authentication > registers, validates input and hides whether an account exists
+ ↓ tests/api.test.ts > authentication > rotates refresh tokens and revokes the login when an old one is reused later
+ ↓ tests/api.test.ts > authentication > refuses a cross-origin refresh
+ ↓ tests/api.test.ts > authentication > rate limits repeated logins
+ ↓ tests/api.test.ts > catalog and metadata > searches and paginates, hiding unpublished and not-yet-available titles
+ ✓ tests/api.test.ts > catalog and metadata > versions metadata with optimistic concurrency and blocks publishing without media 631ms
+ ↓ tests/api.test.ts > playlists > rejects duplicates and hides playlists from other users
+ ↓ tests/api.test.ts > dependencies and errors > answers recommendations from a popularity fallback when the service is down
+ ↓ tests/api.test.ts > dependencies and errors > uses the ranking service and never returns a title it invents
+ ↓ tests/api.test.ts > dependencies and errors > retries failed e-mail with backoff and gives up as dead
+ ↓ tests/api.test.ts > dependencies and errors > returns safe errors with request ids and no internals
+ ↓ tests/api.test.ts > dependencies and errors > exposes health, readiness and metrics
+ ↓ tests/api.test.ts > API documentation stays in step with the routes > documents every registered operation
+ ↓ tests/api.test.ts > API documentation stays in step with the routes > matches the committed openapi.json
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 13 skipped (14)
+   Start at  13:56:32
+   Duration  5.11s (import 56%, tests 39%, transform 5%)
+
+
+exit 0

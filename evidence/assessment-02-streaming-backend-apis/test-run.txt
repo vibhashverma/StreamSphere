@@ -1,0 +1,37 @@
+$ npm run test -w apps/api -- tests/api.test.ts tests/admin.test.ts --reporter=verbose
+captured 2026-12-03T08:25:01Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/api.test.ts tests/admin.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/api.test.ts > authentication > registers, validates input and hides whether an account exists 527ms
+ ✓ tests/api.test.ts > authentication > rotates refresh tokens and revokes the login when an old one is reused later 203ms
+ ✓ tests/api.test.ts > authentication > refuses a cross-origin refresh 124ms
+ ✓ tests/api.test.ts > authentication > rate limits repeated logins 293ms
+ ✓ tests/api.test.ts > catalog and metadata > searches and paginates, hiding unpublished and not-yet-available titles 413ms
+ ✓ tests/api.test.ts > catalog and metadata > versions metadata with optimistic concurrency and blocks publishing without media 390ms
+ ✓ tests/api.test.ts > playlists > rejects duplicates and hides playlists from other users 321ms
+ ✓ tests/api.test.ts > dependencies and errors > answers recommendations from a popularity fallback when the service is down 327ms
+ ✓ tests/api.test.ts > dependencies and errors > uses the ranking service and never returns a title it invents 252ms
+ ✓ tests/api.test.ts > dependencies and errors > retries failed e-mail with backoff and gives up as dead 298ms
+ ✓ tests/api.test.ts > dependencies and errors > returns safe errors with request ids and no internals 18ms
+ ✓ tests/api.test.ts > dependencies and errors > exposes health, readiness and metrics 29ms
+ ✓ tests/api.test.ts > API documentation stays in step with the routes > documents every registered operation 40ms
+ ✓ tests/api.test.ts > API documentation stays in step with the routes > matches the committed openapi.json 70ms
+ ✓ tests/admin.test.ts > administration > disables an account: playback and sign-in stop, and the reason is audited 784ms
+ ✓ tests/admin.test.ts > administration > refuses self-lockout and validates policy changes 50ms
+ ✓ tests/admin.test.ts > administration > lists users and reports dependencies, labelling mocked integrations 23ms
+ ✓ tests/admin.test.ts > subscription support > finds a customer and revokes their sessions with a reason 294ms
+ ✓ tests/admin.test.ts > subscription support > stays inside its role 223ms
+ ✓ tests/admin.test.ts > viewing analytics > is available to permitted staff only and survives the analytics service being down 170ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  13:54:46
+   Duration  15.54s (tests 59%, import 38%, transform 3%)
+
+
+exit 0

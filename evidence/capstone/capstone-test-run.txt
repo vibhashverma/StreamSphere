@@ -1,0 +1,36 @@
+$ npm run test -w apps/api -- tests/capstone.test.ts --reporter=verbose
+captured 2026-12-03T08:27:15Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/capstone.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/capstone.test.ts > legitimate playback > serves manifest and segments to the authorised device 732ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired 352ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses heartbeat renewal and revokes the session when the subscription lapses mid-playback 245ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses an expired token, allowing only the configured clock skew 282ms
+ ✓ tests/capstone.test.ts > replaying old links > ends access immediately on cancellation, refund and sign-out 912ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses links for a title that is unpublished or leaves its availability window 661ms
+ ✓ tests/capstone.test.ts > tampering and sharing > rejects a changed signature, expiry, asset or path 334ms
+ ✓ tests/capstone.test.ts > tampering and sharing > rejects a link used on another device or by another user 545ms
+ ✓ tests/capstone.test.ts > tampering and sharing > never exposes storage without a token 196ms
+ ✓ tests/capstone.test.ts > tampering and sharing > scopes thumbnail tokens to thumbnails only 231ms
+ ✓ tests/capstone.test.ts > tampering and sharing > supports key rotation: old keys verify until removed, new tokens use the new key 218ms
+ ✓ tests/capstone.test.ts > manipulated API requests > ignores client-supplied plan, expiry, device and entitlement fields 143ms
+ ✓ tests/capstone.test.ts > manipulated API requests > enforces plan tiers 166ms
+ ✓ tests/capstone.test.ts > manipulated API requests > keeps admin, editor and media operations away from viewers, and requires step-up 339ms
+ ✓ tests/capstone.test.ts > manipulated API requests > rejects unauthenticated and internal calls without the service credential 112ms
+ ✓ tests/capstone.test.ts > payment webhooks > rejects bad signatures and replayed old deliveries 117ms
+ ✓ tests/capstone.test.ts > payment webhooks > applies concurrent duplicate deliveries exactly once 328ms
+ ✓ tests/capstone.test.ts > payment webhooks > cannot revive a cancelled subscription with a late success 186ms
+ ✓ tests/capstone.test.ts > payment webhooks > applies an access-removing refund even when it arrives out of order 140ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  13:57:04
+   Duration  10.52s (tests 73%, import 25%, transform 2%)
+
+
+exit 0

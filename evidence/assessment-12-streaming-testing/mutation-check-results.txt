@@ -1,0 +1,63 @@
+Mutation check 2026-12-02T20:32:26.814Z
+A guard is KILLED (good) when disabling it makes at least one test fail.
+
+baseline apps/api tests/capstone.test.ts: exit 0, 19 passed (19)
+baseline apps/api tests/playback.test.ts: exit 0, 11 passed (11)
+baseline apps/api tests/media.test.ts: exit 0, 10 passed (10)
+
+KILLED   Token signature verification
+         file: packages/shared/src/playbackToken.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: tampering and sharing > rejects a changed signature, expiry, asset or path
+KILLED   Token expiry
+         file: packages/shared/src/playbackToken.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: replaying old links > refuses an expired token, allowing only the configured clock skew
+KILLED   Edge device-key binding
+         file: apps/edge/src/app.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: tampering and sharing > rejects a link used on another device or by another user
+KILLED   Edge honours the session check
+         file: apps/edge/src/app.ts
+         tests: tests/capstone.test.ts -> 3 failed | 16 passed (19)
+         failed: replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired
+         failed: replaying old links > ends access immediately on cancellation, refund and sign-out
+         failed: replaying old links > refuses links for a title that is unpublished or leaves its availability window
+KILLED   Entitlement re-check during edge introspection
+         file: apps/api/src/modules/playback/service.ts
+         tests: tests/capstone.test.ts -> 2 failed | 17 passed (19)
+         failed: replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired
+         failed: replaying old links > refuses links for a title that is unpublished or leaves its availability window
+KILLED   Entitlement expiry time bound
+         file: apps/api/src/modules/entitlements/access.ts
+         tests: tests/capstone.test.ts -> 2 failed | 17 passed (19)
+         failed: replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired
+         failed: replaying old links > refuses heartbeat renewal and revokes the session when the subscription lapses mid-playback
+KILLED   Per-user row lock for stream and device limits
+         file: apps/api/src/modules/playback/service.ts
+         tests: tests/playback.test.ts -> 2 failed | 9 passed (11)
+         failed: concurrent stream limit > never lets parallel starts exceed the plan limit
+         failed: idempotent authorization > returns the same session for a retried request and re-checks entitlement
+KILLED   Progress ordering rule
+         file: apps/api/src/modules/playback/service.ts
+         tests: tests/playback.test.ts -> 2 failed | 9 passed (11)
+         failed: progress synchronisation > ignores stale and out-of-order updates, including parallel ones
+         failed: progress synchronisation > resumes across devices; the newest session wins and the older one cannot overwrite it
+KILLED   Webhook signature verification
+         file: apps/api/src/modules/payments/webhook.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: payment webhooks > rejects bad signatures and replayed old deliveries
+KILLED   Webhook event de-duplication
+         file: apps/api/src/modules/payments/webhook.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: payment webhooks > applies concurrent duplicate deliveries exactly once
+KILLED   Job lease fencing on completion
+         file: apps/api/src/modules/media/jobs.ts
+         tests: tests/media.test.ts -> 1 failed | 9 passed (10)
+         failed: processing jobs are retry-safe > fences a crashed worker: after lease expiry only the new holder can publish
+KILLED   Server-side permission check
+         file: apps/api/src/http/router.ts
+         tests: tests/capstone.test.ts -> 1 failed | 18 passed (19)
+         failed: manipulated API requests > keeps admin, editor and media operations away from viewers, and requires step-up
+
+12/12 mutations killed

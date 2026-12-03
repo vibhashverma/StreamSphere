@@ -1,0 +1,76 @@
+$ npm run test -w apps/api -- tests/capstone.test.ts --reporter=verbose
+captured 2026-12-03T08:25:35Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/capstone.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/capstone.test.ts > legitimate playback > serves manifest and segments to the authorised device 719ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired 253ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses heartbeat renewal and revokes the session when the subscription lapses mid-playback 210ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses an expired token, allowing only the configured clock skew 263ms
+ ✓ tests/capstone.test.ts > replaying old links > ends access immediately on cancellation, refund and sign-out 777ms
+ ✓ tests/capstone.test.ts > replaying old links > refuses links for a title that is unpublished or leaves its availability window 617ms
+ ✓ tests/capstone.test.ts > tampering and sharing > rejects a changed signature, expiry, asset or path 448ms
+ ✓ tests/capstone.test.ts > tampering and sharing > rejects a link used on another device or by another user 588ms
+ ✓ tests/capstone.test.ts > tampering and sharing > never exposes storage without a token 268ms
+ ✓ tests/capstone.test.ts > tampering and sharing > scopes thumbnail tokens to thumbnails only 288ms
+ ✓ tests/capstone.test.ts > tampering and sharing > supports key rotation: old keys verify until removed, new tokens use the new key 235ms
+ ✓ tests/capstone.test.ts > manipulated API requests > ignores client-supplied plan, expiry, device and entitlement fields 183ms
+ ✓ tests/capstone.test.ts > manipulated API requests > enforces plan tiers 220ms
+ ✓ tests/capstone.test.ts > manipulated API requests > keeps admin, editor and media operations away from viewers, and requires step-up 377ms
+ ✓ tests/capstone.test.ts > manipulated API requests > rejects unauthenticated and internal calls without the service credential 112ms
+ ✓ tests/capstone.test.ts > payment webhooks > rejects bad signatures and replayed old deliveries 125ms
+ ✓ tests/capstone.test.ts > payment webhooks > applies concurrent duplicate deliveries exactly once 372ms
+ ✓ tests/capstone.test.ts > payment webhooks > cannot revive a cancelled subscription with a late success 215ms
+ ✓ tests/capstone.test.ts > payment webhooks > applies an access-removing refund even when it arrives out of order 191ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  13:55:24
+   Duration  11.09s (tests 75%, import 23%, transform 2%)
+
+
+exit 0
+
+$ npm run test -w apps/edge -- --reporter=verbose
+captured 2026-12-03T08:25:39Z
+
+> @streamsphere/edge@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/edge
+
+ ✓ tests/edge.test.ts > edge verifier > serves a valid request 71ms
+{"time":"2026-12-03T08:25:39.478Z","level":"warn","service":"edge","message":"denied","requestId":"a391171a-2630-4eb4-a207-934b941137f8","status":403,"code":"token_expired","reason":"expired"}
+{"time":"2026-12-03T08:25:39.495Z","level":"warn","service":"edge","message":"denied","requestId":"165f88fb-dc29-43d1-9033-8d955ba925b6","status":403,"code":"token_invalid","reason":"not_yet_valid"}
+{"time":"2026-12-03T08:25:39.506Z","level":"warn","service":"edge","message":"denied","requestId":"931c17ae-a9e3-425d-9f0e-bf032f581cf4","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-03T08:25:39.515Z","level":"warn","service":"edge","message":"denied","requestId":"36ef4d80-a8f2-481e-8f7b-4802f55d84bf","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-03T08:25:39.524Z","level":"warn","service":"edge","message":"denied","requestId":"863111b6-180c-4eba-8133-3bcc45db9a82","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T08:25:39.533Z","level":"warn","service":"edge","message":"denied","requestId":"eb589655-389f-477c-b760-5829838128b8","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T08:25:39.545Z","level":"warn","service":"edge","message":"denied","requestId":"5e52c0fa-2ebe-4663-a8e0-19f74c4b57a1","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T08:25:39.554Z","level":"warn","service":"edge","message":"denied","requestId":"6068ac0b-6672-41ad-9b15-50b3938ed2a7","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T08:25:39.560Z","level":"warn","service":"edge","message":"denied","requestId":"ca1ab99b-011e-4b07-9619-b02c82d4dca3","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T08:25:39.567Z","level":"warn","service":"edge","message":"denied","requestId":"4e399b6f-c017-4f0c-8bba-67100094a199","status":403,"code":"token_scope","reason":"path_scope"}
+ ✓ tests/edge.test.ts > edge verifier > enforces expiry with explicit skew 45ms
+ ✓ tests/edge.test.ts > edge verifier > requires the device key 19ms
+ ✓ tests/edge.test.ts > edge verifier > keeps a token inside its prefix and file types 60ms
+{"time":"2026-12-03T08:25:39.583Z","level":"warn","service":"edge","message":"denied","requestId":"a3bafbf6-31a4-4f63-8149-49894b0c4b56","status":503,"code":"authorization_unavailable","reason":"authorization_unavailable"}
+{"time":"2026-12-03T08:25:39.609Z","level":"warn","service":"edge","message":"denied","requestId":"9cf0689b-7b2c-4495-98c1-f7b8bea54dcd","status":403,"code":"session_inactive","reason":"subscription_expired"}
+{"time":"2026-12-03T08:25:39.625Z","level":"error","service":"edge","message":"storage failure","requestId":"1b509467-820e-419e-981f-2fafc3216c06","outage":true,"error":"Storage volume is not available"}
+{"time":"2026-12-03T08:25:39.625Z","level":"warn","service":"edge","message":"denied","requestId":"1b509467-820e-419e-981f-2fafc3216c06","status":503,"code":"storage_unavailable","reason":"storage_unavailable"}
+ ✓ tests/edge.test.ts > edge verifier > fails closed when authorisation cannot be confirmed 8ms
+ ✓ tests/edge.test.ts > edge verifier > reuses a positive session check only for the cache period and never caches a denial 34ms
+ ✓ tests/edge.test.ts > edge verifier > reports a storage outage as retryable 13ms
+ ✓ tests/edge.test.ts > edge verifier > redacts tokens from anything that is logged 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:55:38
+   Duration  1.63s (import 70%, tests 22%, transform 7%, worker 1%)
+
+
+exit 0

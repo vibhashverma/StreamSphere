@@ -1,0 +1,28 @@
+$ npm run test -w apps/web -- --reporter=verbose
+captured 2026-12-03T08:24:43Z
+
+> @streamsphere/web@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/web
+
+ ✓ tests/ui.test.tsx > sign in form > validates before calling the server 180ms
+ ✓ tests/ui.test.tsx > sign in form > shows the server error without leaving the page 71ms
+ ✓ tests/ui.test.tsx > player errors > offers plans, not retry, to an expired subscriber 21ms
+ ✓ tests/ui.test.tsx > player errors > names the other screens when the stream limit is hit 5ms
+ ✓ tests/ui.test.tsx > player errors > lets a mid-stream failure be retried 15ms
+ ✓ tests/ui.test.tsx > player errors > swaps a renewed token into media URLs only 1ms
+ ✓ tests/ui.test.tsx > role-based navigation > hides staff areas from viewers 2ms
+ ✓ tests/ui.test.tsx > client validation > rejects unsuitable uploads and reasonless support actions 2ms
+ ✓ tests/ui.test.tsx > data states > shows empty and error states 44ms
+ ✓ tests/ui.test.tsx > data states > refreshes once and retries after an expired access token 6ms
+ ✓ tests/ui.test.tsx > data states > turns a network failure into a readable error 5ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  13:54:35
+   Duration  7.44s (environment 59%, import 31%, tests 5%, transform 4%)
+
+
+exit 0

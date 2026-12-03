@@ -1,0 +1,24 @@
+$ npm run test -w apps/api -- tests/incidents.test.ts --reporter=verbose
+captured 2026-12-03T08:27:01Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/incidents.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/incidents.test.ts > incident 1: failed transcoding > shows the failure, keeps the title unpublishable, and recovers through an audited retry 393ms
+ ✓ tests/incidents.test.ts > incident 2: playback interruption > ends a session whose heartbeats stopped and resumes a new one at the saved position 501ms
+ ✓ tests/incidents.test.ts > incident 3: entitlement mismatch > repairs a paying customer who lost the entitlement, with a reason and an audit record 374ms
+ ✓ tests/incidents.test.ts > incident 3: entitlement mismatch > also removes access that should no longer exist and stops live playback 352ms
+ ✓ tests/incidents.test.ts > incident 4: high CDN and API latency > cuts segment latency with a short positive cache, keeping revocation bounded 6104ms
+ ✓ tests/incidents.test.ts > incident 4: high CDN and API latency > fails closed within the timeout when the API stops answering 702ms
+ ✓ tests/incidents.test.ts > incident 5: media storage outage > degrades with clear 503s, publishes nothing, and recovers when storage returns 352ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:56:47
+   Duration  13.86s (tests 78%, import 21%, transform 2%)
+
+
+exit 0

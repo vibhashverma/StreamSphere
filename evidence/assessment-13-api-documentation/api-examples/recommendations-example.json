@@ -1,0 +1,134 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/me/recommendations",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "source": "service",
+      "strategy": "personalised",
+      "data": [
+        {
+          "id": "3a180bf0-ccec-48b4-86b4-b0b6e43a5a2b",
+          "slug": "aurora-test-pattern",
+          "kind": "movie",
+          "minTier": 1,
+          "name": "Aurora Test Pattern",
+          "synopsis": "A moving synthetic test pattern with a steady tone.",
+          "releaseYear": 2026,
+          "rating": "U",
+          "language": "en",
+          "durationMs": 44000,
+          "thumbnails": [
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_0.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_1.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_2.jpg"
+          ],
+          "score": 0.849964,
+          "reasons": [
+            "Because you watch documentary",
+            "Popular with viewers",
+            "Editor's pick",
+            "Recently added"
+          ]
+        },
+        {
+          "id": "cd508ab6-b69b-40ec-a269-0ef4ae2aa779",
+          "slug": "fractal-voyage",
+          "kind": "movie",
+          "minTier": 2,
+          "name": "Fractal Voyage",
+          "synopsis": "A slow dive into the Mandelbrot set. Premium plan.",
+          "releaseYear": 2026,
+          "rating": "U",
+          "language": "en",
+          "durationMs": 24000,
+          "thumbnails": [
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_0.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_1.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_2.jpg"
+          ],
+          "score": 0.80813,
+          "reasons": [
+            "You started watching this",
+            "Because you watch abstract",
+            "Popular with viewers",
+            "Editor's pick",
+            "Recently added"
+          ]
+        },
+        {
+          "id": "864ebd5d-0db8-47ef-b1e9-99666274cb70",
+          "slug": "grid-study",
+          "kind": "movie",
+          "minTier": 1,
+          "name": "Grid Study",
+          "synopsis": "RGB grids set to a single tone.",
+          "releaseYear": 2026,
+          "rating": "U",
+          "language": "en",
+          "durationMs": 20000,
+          "thumbnails": [
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_0.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_1.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_2.jpg"
+          ],
+          "score": 0.685432,
+          "reasons": [
+            "Because you watch abstract",
+            "Popular with viewers",
+            "Recently added"
+          ]
+        },
+        {
+          "id": "913c1026-37f2-42cd-81f4-d614f68c1dcc",
+          "slug": "colour-bars",
+          "kind": "movie",
+          "minTier": 0,
+          "name": "Colour Bars: A Free Classic",
+          "synopsis": "Broadcast colour bars, free for every signed-in viewer.",
+          "releaseYear": 2026,
+          "rating": "U",
+          "language": "en",
+          "durationMs": 24000,
+          "thumbnails": [
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_0.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_1.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_2.jpg"
+          ],
+          "score": 0.239043,
+          "reasons": [
+            "Popular with viewers",
+            "Recently added"
+          ]
+        },
+        {
+          "id": "9cf86e0e-e549-433b-ae40-a70a3ce371ec",
+          "slug": "signal-lab-s1e1",
+          "kind": "episode",
+          "minTier": 1,
+          "name": "Signal Lab: Grids",
+          "synopsis": "Episode one.",
+          "releaseYear": 2026,
+          "rating": "U",
+          "language": "en",
+          "durationMs": 20000,
+          "thumbnails": [
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_0.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_1.jpg",
+            "/media/t/DUMMY-PLAYBACK-TOKEN/thumb_2.jpg"
+          ],
+          "score": 0.216324,
+          "reasons": [
+            "Popular with viewers",
+            "Recently added"
+          ]
+        }
+      ]
+    }
+  }
+}

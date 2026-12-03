@@ -1,0 +1,15 @@
+Benchmark run 2026-12-02T20:36:03+00:00
+machine: Windows 11, 8 logical CPUs, Python 3.13.5
+
+Media pipeline, profile v1, real FFmpeg (validate, renditions, thumbnails, manifest, promote); synthetic clips
+clip                       source kB  media s  renditions  wall s  x realtime  rerun ms
+aurora-test-pattern.mp4         8639     44.0           3    21.1        2.08      76.1
+colour-bars.mp4                  338     24.0           3     7.2        3.35      20.8
+fractal-voyage.mp4              4905     24.0           3    14.4        1.67      44.9
+grid-study.mp4                   297     20.0           3     6.8        2.96      25.4
+
+Ranking service (in-process call, 200 history items, 30 repetitions)
+candidates   median ms    p95 ms
+50                1.87      2.39
+200               6.14      7.08
+1000             21.00     28.43

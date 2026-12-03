@@ -1,0 +1,12 @@
+{
+  "now": "2026-06-01T00:00:00Z",
+  "limit": 3,
+  "candidates": [
+    { "id": "fractal", "genres": ["abstract"], "viewers": 9, "editorialPick": true, "publishedAt": "2026-05-20T00:00:00Z" },
+    { "id": "bars", "genres": ["education"], "viewers": 14, "editorialPick": false, "publishedAt": "2026-04-01T00:00:00Z" },
+    { "id": "grid", "genres": ["abstract", "music"], "viewers": 2, "editorialPick": false, "publishedAt": "2026-05-28T00:00:00Z" }
+  ],
+  "history": [
+    { "titleId": "older", "genres": ["abstract"], "completed": true, "completionRate": 1, "watchedAt": "2026-05-30T00:00:00Z" }
+  ]
+}

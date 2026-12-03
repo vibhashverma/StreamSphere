@@ -1,0 +1,5 @@
+# npm audit (all dependencies)
+# run 2026-12-02T20:49:00Z on commit 2f8c85c (working tree)
+
+found 0 vulnerabilities
+exit 0

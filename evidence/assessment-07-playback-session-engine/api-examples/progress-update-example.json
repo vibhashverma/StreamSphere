@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/playback/sessions/{sessionId}/progress",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN"
+    },
+    "body": {
+      "positionMs": 12000,
+      "seq": 1
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "validation_failed",
+        "message": "An Idempotency-Key header of 8 to 100 characters is required",
+        "requestId": "650bced8-3c5b-4362-ace0-03b2c59599d9"
+      }
+    }
+  }
+}

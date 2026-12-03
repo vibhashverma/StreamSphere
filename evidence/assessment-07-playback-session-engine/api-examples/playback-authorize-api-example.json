@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/playback/authorize",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN",
+      "idempotency-key": "example-key-0001"
+    },
+    "body": {
+      "titleId": "3a180bf0-ccec-48b4-86b4-b0b6e43a5a2b"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "sessionId": "1cf5751f-583a-40e8-a578-ad2f0c7e2d15",
+      "titleId": "3a180bf0-ccec-48b4-86b4-b0b6e43a5a2b",
+      "status": "authorized",
+      "token": "DUMMY-TOKEN",
+      "manifestUrl": "/media/t/DUMMY-PLAYBACK-TOKEN/master.m3u8",
+      "tokenExpiresAt": "2026-12-02T20:59:09.000Z",
+      "heartbeatSeconds": 10,
+      "sessionExpiresAt": "2026-12-02T20:57:54.187Z",
+      "durationMs": 44000,
+      "resumePositionMs": 0
+    }
+  }
+}

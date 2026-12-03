@@ -1,23 +1,25 @@
 # TODO
 
-- [x] Application, services, database, tests for the core features
-- [x] Browser end-to-end tests and UI screenshots
-- [x] Lint, format and type-check configuration
-- [ ] Incident simulations (five) with regression tests and RCA
-- [ ] Mutation check of the key security guards
-- [ ] Coverage report, captured test runs, benchmarks
-- [ ] Dockerfiles, Compose files, proxy/TLS configuration, backup and verified restore
-- [ ] CI workflows, CODEOWNERS, PR template, release notes
-- [ ] Documentation set and diagrams
-- [ ] Evidence folders for 15 assessments and the capstone
-- [ ] Recorded demo video
-- [ ] Explanation PDF and its Markdown source
-- [ ] Final report and verification pass
+- [x] Application, services, database and tests
+- [x] Browser end-to-end tests and screenshots
+- [x] Lint, format and type checks
+- [x] Five incident simulations with regression tests and root cause reports
+- [x] Mutation check, coverage, captured test runs, benchmarks
+- [x] Docker, Compose, proxy and backup files (backup and restore verified locally)
+- [x] CI workflows, CODEOWNERS, pull request template, release notes
+- [x] Documentation and diagrams
+- [x] Evidence folders for the 15 assessments and the capstone
+- [x] Recorded demo video
+- [x] Explanation PDF with Markdown source
+- [x] Final report
 
-## Needs something this machine does not have
+## Open: needs software, accounts or hosting this machine does not have
 
-- Run the Redis adapter against a real Redis server.
-- Run the S3 adapter against MinIO or AWS S3.
-- Build and run the container images.
-- Push to GitHub, run the workflows, enable branch protection.
-- Deploy behind a real domain with TLS.
+- [ ] Run the Redis adapter against a real Redis server
+- [ ] Run the S3 adapters against MinIO or AWS S3
+- [ ] Build and run the container images; capture container health evidence
+- [ ] Push to GitHub, run the workflows, enable branch protection, replace CODEOWNERS placeholders
+- [ ] Deploy behind a real domain with HTTPS; add monitoring and off-host backups
+- [ ] Get evaluator approval for the PostgreSQL job queue in place of BullMQ
+- [ ] Try the setup steps on a clean machine
+- [ ] Learner: rehearse the live technical review

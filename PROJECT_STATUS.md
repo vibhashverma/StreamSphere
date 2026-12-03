@@ -30,25 +30,30 @@ coding assistant's permission classifier. No other route was taken to obtain tha
 | Phase | State |
 |---|---|
 | 0 Analysis, environment, planning | done |
-| 1–8 Foundation, database, auth, backend, frontend, playback, Python services, integrations, capstone | code complete and tested |
-| 9 Testing | in progress (incident tests, mutation checks, coverage) |
-| 10 Docker and local setup | local workflow done; container files pending |
-| 11 Git and CI | repository and lint setup in progress |
-| 12 Deployment preparation | pending |
-| 13–16 Evidence, incidents, demo video, PDF | pending (UI screenshots captured) |
-| 17 Final verification | pending |
+| 1–8 Foundation, database, auth, backend, frontend, playback, Python services, integrations, capstone | done and tested locally |
+| 9 Testing, incidents, mutation check, coverage | done |
+| 10 Docker and local setup | local workflow verified; container files **written, not executed** |
+| 11 Git and CI | local repository and workflows written; **no remote, never run** |
+| 12 Deployment | preparation and local backup/restore only; **not deployed** |
+| 13–16 Evidence, incidents, demo video, PDF | done |
+| 17 Final verification | done; see the final report |
 
-## Verified results so far
+Status per assessment: [reports/final-assessment/FINAL_PROJECT_REPORT.md](reports/final-assessment/FINAL_PROJECT_REPORT.md).
+
+## Verified results
 
 | Suite | Result |
 |---|---|
-| API integration and capstone (vitest, real PostgreSQL) | 53 passed |
+| API integration, capstone, incidents, staff (Vitest, real PostgreSQL) | 67 passed |
 | Edge verifier | 8 passed |
 | Python media worker (real FFmpeg) and recommendations | 25 passed |
 | Web component tests | 11 passed |
-| End-to-end in Google Chrome against the running stack | 4 passed |
-| Type check (API, edge, web), ESLint, Prettier, Ruff | clean |
+| End to end in Google Chrome against the running stack | 5 passed |
+| Type check, ESLint, Prettier, Ruff | clean |
 | `next build` | succeeds |
+| npm audit, pip-audit | no known vulnerabilities on 2026-12-03 |
+| Mutation check | 12 of 12 detected |
+| Backup and restore; local smoke test | passed; 9 of 9 |
 
 ## Defects found by testing and fixed
 
@@ -57,3 +62,4 @@ coding assistant's permission classifier. No other route was taken to obtain tha
 - Device and stream policy ignored the paid period until the sweeper ran; regression test added.
 - Retrying a failed job erased its attempt history.
 - Refresh cookie was rejected when the site was opened via `127.0.0.1` instead of `localhost`.
+- The studio Publish and Unpublish buttons sent a GET and failed; found while rehearsing the demo video.

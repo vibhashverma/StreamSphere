@@ -1,0 +1,34 @@
+# edge tests
+# run 2026-12-02T20:48:12Z on commit 2f8c85c (working tree)
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/edge
+
+{"time":"2026-12-02T20:48:17.681Z","level":"warn","service":"edge","message":"denied","requestId":"ed90fed0-8d3e-4d60-a363-ca7609a27d37","status":403,"code":"token_expired","reason":"expired"}
+{"time":"2026-12-02T20:48:17.694Z","level":"warn","service":"edge","message":"denied","requestId":"4585cbae-36d5-41db-b628-ba0024ae0aad","status":403,"code":"token_invalid","reason":"not_yet_valid"}
+ ✓ tests/edge.test.ts > edge verifier > serves a valid request 50ms
+ ✓ tests/edge.test.ts > edge verifier > enforces expiry with explicit skew 36ms
+{"time":"2026-12-02T20:48:17.705Z","level":"warn","service":"edge","message":"denied","requestId":"0e2b9672-c024-4893-b476-fa85bfd56f04","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-02T20:48:17.711Z","level":"warn","service":"edge","message":"denied","requestId":"fa86c3cd-e8cf-43cd-8705-16644518e60e","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-02T20:48:17.717Z","level":"warn","service":"edge","message":"denied","requestId":"b902775e-5d40-4016-b248-551f92712b70","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.724Z","level":"warn","service":"edge","message":"denied","requestId":"efb40af1-5e34-41c9-a189-b150c700f65c","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.731Z","level":"warn","service":"edge","message":"denied","requestId":"bc7d9d84-55d6-45da-8637-646ddef1a024","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.738Z","level":"warn","service":"edge","message":"denied","requestId":"14b6a614-5c4c-4159-8010-737905a30a52","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.743Z","level":"warn","service":"edge","message":"denied","requestId":"fdeb4fd4-07a3-4fff-8ad1-725d82a190c6","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.748Z","level":"warn","service":"edge","message":"denied","requestId":"24213416-dc06-4a5b-8a66-cb4afdc40133","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-02T20:48:17.762Z","level":"warn","service":"edge","message":"denied","requestId":"d72bc755-faf4-47d2-bd51-f6cfdd4519d3","status":503,"code":"authorization_unavailable","reason":"authorization_unavailable"}
+{"time":"2026-12-02T20:48:17.787Z","level":"warn","service":"edge","message":"denied","requestId":"4128f853-5770-4ed5-9d31-9d46fd45010e","status":403,"code":"session_inactive","reason":"subscription_expired"}
+ ✓ tests/edge.test.ts > edge verifier > requires the device key 15ms
+ ✓ tests/edge.test.ts > edge verifier > keeps a token inside its prefix and file types 44ms
+ ✓ tests/edge.test.ts > edge verifier > fails closed when authorisation cannot be confirmed 7ms
+ ✓ tests/edge.test.ts > edge verifier > reuses a positive session check only for the cache period and never caches a denial 33ms
+{"time":"2026-12-02T20:48:17.801Z","level":"error","service":"edge","message":"storage failure","requestId":"1328aac1-bd12-4db2-95b6-20c051830c66","outage":true,"error":"Storage volume is not available"}
+{"time":"2026-12-02T20:48:17.802Z","level":"warn","service":"edge","message":"denied","requestId":"1328aac1-bd12-4db2-95b6-20c051830c66","status":503,"code":"storage_unavailable","reason":"storage_unavailable"}
+ ✓ tests/edge.test.ts > edge verifier > reports a storage outage as retryable 13ms
+ ✓ tests/edge.test.ts > edge verifier > redacts tokens from anything that is logged 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  02:18:16
+   Duration  1.31s (import 70%, tests 23%, transform 6%, worker 1%)
+

@@ -1,0 +1,29 @@
+$ python -m pytest apps/media-worker/tests -v -p no:cacheprovider
+captured 2026-12-03T08:25:48Z
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- .\.venv\Scripts\python.exe
+rootdir: .
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 16 items
+
+apps/media-worker/tests/test_pipeline.py::test_end_to_end_with_real_ffmpeg PASSED [  6%]
+apps/media-worker/tests/test_pipeline.py::test_duplicate_delivery_reuses_verified_output PASSED [ 12%]
+apps/media-worker/tests/test_pipeline.py::test_partial_output_is_replaced PASSED [ 18%]
+apps/media-worker/tests/test_pipeline.py::test_storage_write_failure_publishes_nothing PASSED [ 25%]
+apps/media-worker/tests/test_pipeline.py::test_invalid_content_is_rejected_permanently[data0] PASSED [ 31%]
+apps/media-worker/tests/test_pipeline.py::test_invalid_content_is_rejected_permanently[data1] PASSED [ 37%]
+apps/media-worker/tests/test_pipeline.py::test_truncated_file_is_rejected PASSED [ 43%]
+apps/media-worker/tests/test_pipeline.py::test_checksum_mismatch_is_retryable PASSED [ 50%]
+apps/media-worker/tests/test_pipeline.py::test_missing_storage_volume_is_retryable PASSED [ 56%]
+apps/media-worker/tests/test_pipeline.py::test_cancellation_publishes_nothing PASSED [ 62%]
+apps/media-worker/tests/test_pipeline.py::test_limits_sniffing_and_ladder PASSED [ 68%]
+apps/media-worker/tests/test_worker.py::test_idle_when_there_is_no_work PASSED [ 75%]
+apps/media-worker/tests/test_worker.py::test_success_and_failure_classification PASSED [ 81%]
+apps/media-worker/tests/test_worker.py::test_completion_is_repeated_after_a_server_error PASSED [ 87%]
+apps/media-worker/tests/test_worker.py::test_lost_lease_cancels_processing_and_publishes_nothing PASSED [ 93%]
+apps/media-worker/tests/test_worker.py::test_shutdown_releases_the_job_for_retry PASSED [100%]
+
+============================= 16 passed in 5.41s ==============================
+
+exit 0

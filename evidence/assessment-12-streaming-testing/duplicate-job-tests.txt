@@ -1,0 +1,26 @@
+$ npm run test -w apps/api -- tests/media.test.ts -t retry-safe|exactly one job
+captured 2026-12-02T21:06:29Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/media.test.ts -t retry-safe|exactly one job --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/media.test.ts > upload > resumes, rejects corrupt chunks and creates exactly one job under concurrent completion 336ms
+ ↓ tests/media.test.ts > upload > fails an upload whose content does not match the declared checksum
+ ↓ tests/media.test.ts > upload > validates file names, sizes and roles
+ ✓ tests/media.test.ts > processing jobs are retry-safe > does not create a second job for the same asset and profile 78ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > can claim a new job at once even when the application clock is behind the database clock 54ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > gives one job to only one of many concurrent workers 146ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > fences a crashed worker: after lease expiry only the new holder can publish 193ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > refuses to publish when outputs are missing from storage 178ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > backs off, dead-letters after the last attempt and recovers through an audited retry 135ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > cancels a running job and takes the lease away 69ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed | 2 skipped (10)
+   Start at  02:36:31
+   Duration  5.17s (tests 50%, import 46%, transform 3%)
+
+exit 0

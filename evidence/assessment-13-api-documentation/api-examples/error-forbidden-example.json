@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "forbidden",
+        "message": "You do not have permission to do this",
+        "requestId": "54762ac3-3f54-4965-958a-a069fc7c3a56"
+      }
+    }
+  }
+}

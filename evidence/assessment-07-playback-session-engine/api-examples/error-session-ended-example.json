@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/playback/sessions/{sessionId}/heartbeat",
+    "headers": {
+      "authorization": "Bearer DUMMY-TOKEN"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "session_ended",
+        "message": "The playback session has ended",
+        "details": {
+          "reason": "stopped_by_user"
+        },
+        "requestId": "e63d2e4d-2120-45f9-bc83-aeaac4bc8b2a"
+      }
+    }
+  }
+}

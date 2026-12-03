@@ -1,0 +1,38 @@
+$ npm run test -w apps/api -- tests/media.test.ts tests/playback.test.ts --reporter=verbose
+captured 2026-12-03T08:25:21Z
+
+> @streamsphere/api@1.0.0 test
+> vitest run tests/media.test.ts tests/playback.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+
+ ✓ tests/playback.test.ts > concurrent stream limit > never lets parallel starts exceed the plan limit 2732ms
+ ✓ tests/playback.test.ts > concurrent stream limit > frees the slot of a session that stopped sending heartbeats 452ms
+ ✓ tests/playback.test.ts > concurrent stream limit > limits playback devices but still lets the user sign in and remove one 608ms
+ ✓ tests/playback.test.ts > plan limits follow the paid period > drops to the free policy as soon as the period ends, before any sweep runs 521ms
+ ✓ tests/playback.test.ts > idempotent authorization > returns the same session for a retried request and re-checks entitlement 241ms
+ ✓ tests/playback.test.ts > progress synchronisation > ignores stale and out-of-order updates, including parallel ones 319ms
+ ✓ tests/playback.test.ts > progress synchronisation > resumes across devices; the newest session wins and the older one cannot overwrite it 503ms
+ ✓ tests/playback.test.ts > progress synchronisation > marks completion at 90% and starts a finished title from the beginning 276ms
+ ✓ tests/playback.test.ts > progress synchronisation > validates input 265ms
+ ✓ tests/playback.test.ts > subscription lifecycle > moves to grace on a failed renewal, then expires when grace ends 412ms
+ ✓ tests/playback.test.ts > subscription lifecycle > support can extend grace only with a reason, and the action is audited 292ms
+ ✓ tests/media.test.ts > upload > resumes, rejects corrupt chunks and creates exactly one job under concurrent completion 346ms
+ ✓ tests/media.test.ts > upload > fails an upload whose content does not match the declared checksum 106ms
+ ✓ tests/media.test.ts > upload > validates file names, sizes and roles 171ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > does not create a second job for the same asset and profile 79ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > can claim a new job at once even when the application clock is behind the database clock 80ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > gives one job to only one of many concurrent workers 131ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > fences a crashed worker: after lease expiry only the new holder can publish 167ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > refuses to publish when outputs are missing from storage 176ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > backs off, dead-letters after the last attempt and recovers through an audited retry 200ms
+ ✓ tests/media.test.ts > processing jobs are retry-safe > cancels a running job and takes the lease away 127ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  13:55:04
+   Duration  17.80s (tests 65%, import 33%, transform 1%)
+
+
+exit 0

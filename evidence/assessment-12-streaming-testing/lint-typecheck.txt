@@ -1,0 +1,38 @@
+# lint, format, typecheck, ruff
+# run 2026-12-02T20:49:15Z on commit 2f8c85c (working tree)
+
+
+> streamsphere@1.0.0 lint
+> eslint apps packages scripts --max-warnings 0
+
+lint exit 0
+
+> streamsphere@1.0.0 format:check
+> prettier --check "apps/**/*.{ts,tsx}" "packages/**/*.ts"
+
+Checking formatting...
+All matched files use Prettier code style!
+format exit 0
+
+> streamsphere@1.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @streamsphere/api@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> @streamsphere/edge@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> @streamsphere/web@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+typecheck exit 0
+
+> streamsphere@1.0.0 lint:py
+> node scripts/py.mjs -m ruff check apps media
+
+All checks passed!
+ruff exit 0
