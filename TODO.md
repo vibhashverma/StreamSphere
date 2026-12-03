@@ -21,5 +21,5 @@
 - [ ] Push to GitHub, run the workflows, enable branch protection, replace CODEOWNERS placeholders
 - [ ] Deploy behind a real domain with HTTPS; add monitoring and off-host backups
 - [ ] Get evaluator approval for the PostgreSQL job queue in place of BullMQ
-- [ ] Try the setup steps on a clean machine
+- [ ] Try the setup steps on a second machine (a fresh clone on this machine passed)
 - [ ] Learner: rehearse the live technical review

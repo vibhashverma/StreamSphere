@@ -2,7 +2,7 @@
 
 Simulated incidents reproduced against the real API, database and edge by
 `apps/api/tests/incidents.test.ts`; timelines in
-[logs/](../evidence/assessment-15-incident-simulation/logs/). Reproduce:
+[logs/](../assessment-15-incident-simulation/logs/). Reproduce:
 
 ```powershell
 $env:INCIDENT_EVIDENCE="evidence/assessment-15-incident-simulation/logs"; npm run test -w apps/api -- tests/incidents.test.ts
@@ -43,8 +43,8 @@ Measured in Chrome with requests aborted by the test; slow or timing-out request
 - **Fix:** explicit `fragLoadPolicy` and a lower recovery limit in `Player.tsx`.
 - **Regression test:** e2e "shows a recoverable error when segments fail mid-stream".
 - **Prevention:** keep retry budgets explicit; test the failure path in a real browser.
-- **Evidence:** [before/after](../evidence/assessment-15-incident-simulation/logs/incident-2-player-defect-before-after.log),
-  ![Player error](../evidence/screenshots/segment-failure.png)
+- **Evidence:** [before/after](../assessment-15-incident-simulation/logs/incident-2-player-defect-before-after.log),
+  ![Player error](../screenshots/segment-failure.png)
 
 ## 3. Entitlement mismatch
 

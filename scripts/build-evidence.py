@@ -206,6 +206,8 @@ def put(folder, source, target):
         return True
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
+    if source == "docs/incidents.md":  # the copy lives one level inside evidence/, so its links need rebasing
+        dst.write_text(dst.read_text(encoding="utf-8").replace("](../evidence/", "](../"), encoding="utf-8", newline="\n")
     return True
 
 

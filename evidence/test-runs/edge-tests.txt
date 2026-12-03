@@ -1,34 +1,31 @@
 # edge tests
-# run 2026-12-02T20:48:12Z on commit 2f8c85c (working tree)
+# run 2026-12-03T10:14:59Z on commit 95a45f0 (fresh clone)
 
 
- RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/edge
+> @streamsphere/edge@1.0.0 test
+> vitest run
 
-{"time":"2026-12-02T20:48:17.681Z","level":"warn","service":"edge","message":"denied","requestId":"ed90fed0-8d3e-4d60-a363-ca7609a27d37","status":403,"code":"token_expired","reason":"expired"}
-{"time":"2026-12-02T20:48:17.694Z","level":"warn","service":"edge","message":"denied","requestId":"4585cbae-36d5-41db-b628-ba0024ae0aad","status":403,"code":"token_invalid","reason":"not_yet_valid"}
- ✓ tests/edge.test.ts > edge verifier > serves a valid request 50ms
- ✓ tests/edge.test.ts > edge verifier > enforces expiry with explicit skew 36ms
-{"time":"2026-12-02T20:48:17.705Z","level":"warn","service":"edge","message":"denied","requestId":"0e2b9672-c024-4893-b476-fa85bfd56f04","status":403,"code":"device_mismatch","reason":"device_mismatch"}
-{"time":"2026-12-02T20:48:17.711Z","level":"warn","service":"edge","message":"denied","requestId":"fa86c3cd-e8cf-43cd-8705-16644518e60e","status":403,"code":"device_mismatch","reason":"device_mismatch"}
-{"time":"2026-12-02T20:48:17.717Z","level":"warn","service":"edge","message":"denied","requestId":"b902775e-5d40-4016-b248-551f92712b70","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.724Z","level":"warn","service":"edge","message":"denied","requestId":"efb40af1-5e34-41c9-a189-b150c700f65c","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.731Z","level":"warn","service":"edge","message":"denied","requestId":"bc7d9d84-55d6-45da-8637-646ddef1a024","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.738Z","level":"warn","service":"edge","message":"denied","requestId":"14b6a614-5c4c-4159-8010-737905a30a52","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.743Z","level":"warn","service":"edge","message":"denied","requestId":"fdeb4fd4-07a3-4fff-8ad1-725d82a190c6","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.748Z","level":"warn","service":"edge","message":"denied","requestId":"24213416-dc06-4a5b-8a66-cb4afdc40133","status":403,"code":"token_scope","reason":"path_scope"}
-{"time":"2026-12-02T20:48:17.762Z","level":"warn","service":"edge","message":"denied","requestId":"d72bc755-faf4-47d2-bd51-f6cfdd4519d3","status":503,"code":"authorization_unavailable","reason":"authorization_unavailable"}
-{"time":"2026-12-02T20:48:17.787Z","level":"warn","service":"edge","message":"denied","requestId":"4128f853-5770-4ed5-9d31-9d46fd45010e","status":403,"code":"session_inactive","reason":"subscription_expired"}
- ✓ tests/edge.test.ts > edge verifier > requires the device key 15ms
- ✓ tests/edge.test.ts > edge verifier > keeps a token inside its prefix and file types 44ms
- ✓ tests/edge.test.ts > edge verifier > fails closed when authorisation cannot be confirmed 7ms
- ✓ tests/edge.test.ts > edge verifier > reuses a positive session check only for the cache period and never caches a denial 33ms
-{"time":"2026-12-02T20:48:17.801Z","level":"error","service":"edge","message":"storage failure","requestId":"1328aac1-bd12-4db2-95b6-20c051830c66","outage":true,"error":"Storage volume is not available"}
-{"time":"2026-12-02T20:48:17.802Z","level":"warn","service":"edge","message":"denied","requestId":"1328aac1-bd12-4db2-95b6-20c051830c66","status":503,"code":"storage_unavailable","reason":"storage_unavailable"}
- ✓ tests/edge.test.ts > edge verifier > reports a storage outage as retryable 13ms
- ✓ tests/edge.test.ts > edge verifier > redacts tokens from anything that is logged 1ms
+
+ RUN  v5.1.2 ./apps/edge
+
+{"time":"2026-12-03T10:15:06.058Z","level":"warn","service":"edge","message":"denied","requestId":"393bf252-67bc-4a46-98f0-b3c665e271c4","status":403,"code":"token_expired","reason":"expired"}
+{"time":"2026-12-03T10:15:06.077Z","level":"warn","service":"edge","message":"denied","requestId":"9de764d8-c398-41d5-b4bf-66bc4df968ab","status":403,"code":"token_invalid","reason":"not_yet_valid"}
+{"time":"2026-12-03T10:15:06.093Z","level":"warn","service":"edge","message":"denied","requestId":"2b09b7eb-d18c-4c6d-b86e-d67b1e024848","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-03T10:15:06.106Z","level":"warn","service":"edge","message":"denied","requestId":"99f0d2fd-c5ab-4ab9-b68a-439fd5d568cc","status":403,"code":"device_mismatch","reason":"device_mismatch"}
+{"time":"2026-12-03T10:15:06.121Z","level":"warn","service":"edge","message":"denied","requestId":"37cfe20a-19a5-4cde-977f-197e1e3d37a4","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.134Z","level":"warn","service":"edge","message":"denied","requestId":"7cfde554-db76-4fd3-a668-ce20ccd9db69","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.149Z","level":"warn","service":"edge","message":"denied","requestId":"9c273b93-6a1d-4962-8be5-6a5f47f4c370","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.165Z","level":"warn","service":"edge","message":"denied","requestId":"6dc42a79-378f-4b75-b19d-b8d69c748f24","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.178Z","level":"warn","service":"edge","message":"denied","requestId":"120ee1f3-5a5e-4a27-82d1-bb8d01632d91","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.189Z","level":"warn","service":"edge","message":"denied","requestId":"654489a8-affe-4d06-90d8-d1029c8d052e","status":403,"code":"token_scope","reason":"path_scope"}
+{"time":"2026-12-03T10:15:06.214Z","level":"warn","service":"edge","message":"denied","requestId":"8872bbba-e685-477e-9b83-e4f997748d39","status":503,"code":"authorization_unavailable","reason":"authorization_unavailable"}
+{"time":"2026-12-03T10:15:06.254Z","level":"warn","service":"edge","message":"denied","requestId":"23202581-d1ef-4c6c-a6a1-5103fc2f1e7d","status":403,"code":"session_inactive","reason":"subscription_expired"}
+{"time":"2026-12-03T10:15:06.281Z","level":"error","service":"edge","message":"storage failure","requestId":"f59f32d7-dbff-4972-931b-b3eb045ee3d8","outage":true,"error":"Storage volume is not available"}
+{"time":"2026-12-03T10:15:06.282Z","level":"warn","service":"edge","message":"denied","requestId":"f59f32d7-dbff-4972-931b-b3eb045ee3d8","status":503,"code":"storage_unavailable","reason":"storage_unavailable"}
 
  Test Files  1 passed (1)
       Tests  8 passed (8)
-   Start at  02:18:16
-   Duration  1.31s (import 70%, tests 23%, transform 6%, worker 1%)
+   Start at  15:45:03
+   Duration  2.79s (import 57%, transform 23%, tests 19%, worker 1%)
 
+exit 0

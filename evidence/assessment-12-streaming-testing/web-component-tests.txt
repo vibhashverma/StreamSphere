@@ -1,23 +1,17 @@
 # web component tests
-# run 2026-12-02T20:48:17Z on commit 2f8c85c (working tree)
+# run 2026-12-03T10:15:06Z on commit 95a45f0 (fresh clone)
 
 
- RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/web
+> @streamsphere/web@1.0.0 test
+> vitest run
 
- ✓ tests/ui.test.tsx > sign in form > validates before calling the server 228ms
- ✓ tests/ui.test.tsx > sign in form > shows the server error without leaving the page 75ms
- ✓ tests/ui.test.tsx > player errors > offers plans, not retry, to an expired subscriber 29ms
- ✓ tests/ui.test.tsx > player errors > names the other screens when the stream limit is hit 6ms
- ✓ tests/ui.test.tsx > player errors > lets a mid-stream failure be retried 20ms
- ✓ tests/ui.test.tsx > player errors > swaps a renewed token into media URLs only 1ms
- ✓ tests/ui.test.tsx > role-based navigation > hides staff areas from viewers 2ms
- ✓ tests/ui.test.tsx > client validation > rejects unsuitable uploads and reasonless support actions 3ms
- ✓ tests/ui.test.tsx > data states > shows empty and error states 66ms
- ✓ tests/ui.test.tsx > data states > refreshes once and retries after an expired access token 9ms
- ✓ tests/ui.test.tsx > data states > turns a network failure into a readable error 5ms
+
+ RUN  v5.1.2 ./apps/web
+
 
  Test Files  1 passed (1)
       Tests  11 passed (11)
-   Start at  02:18:22
-   Duration  4.58s (environment 50%, import 29%, tests 11%, transform 10%)
+   Start at  15:45:10
+   Duration  9.76s (environment 50%, import 35%, transform 9%, tests 6%)
 
+exit 0

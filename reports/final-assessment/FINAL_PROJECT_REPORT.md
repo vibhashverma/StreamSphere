@@ -91,6 +91,8 @@ not a grade; evaluators may well score lower, in particular because nothing is o
 | Local smoke test | 9 of 9 | [output](../../evidence/assessment-14-deployment/smoke-test-local.txt) |
 | Benchmarks | transcoding 1.7–3.4× real time; ranking 1,000 items p95 28 ms | [benchmarks.txt](../../evidence/test-runs/benchmarks.txt) |
 
+All suites, lint and the browser tests were rerun from the fresh clone.
+
 Coverage: API about 70% statements / 74% lines (never-imported entry points count as uncovered);
 Python 81%. Edge and web were not measured.
 
@@ -128,8 +130,10 @@ npm run stack          # keep running
 npm run db:seed        # second terminal
 ```
 
-Stop with `node scripts/stack-stop.mjs` and `npm run db:stop`. These steps were exercised in the
-project folder on the build machine, **not on a second, clean machine**.
+Stop with `node scripts/stack-stop.mjs` and `npm run db:stop`. On 3 December 2026 these steps were
+followed from a fresh clone on the build machine (commit `95a45f0`): setup, build, stack, seed, smoke
+test (9 of 9), all test suites, lint, type check and the browser tests passed. They were **not tried
+on a second machine**.
 
 ## 10. Docker
 
@@ -157,7 +161,7 @@ seeded local database.
 | Item | Path |
 |---|---|
 | Explanation (PDF and Markdown) | [reports/project-explanation/](../project-explanation/) |
-| Demonstration video (captions, no audio) | [videos/final-demo/StreamSphere_Project_Demo.mp4](../../videos/final-demo/StreamSphere_Project_Demo.mp4), [chapters](../../videos/final-demo/CHAPTERS.md) |
+| Demonstration video (12 min 37 s, captions, no audio; one frame held for 6 s, see chapters) | [videos/final-demo/StreamSphere_Project_Demo.mp4](../../videos/final-demo/StreamSphere_Project_Demo.mp4), [chapters](../../videos/final-demo/CHAPTERS.md) |
 | Evidence | [evidence/](../../evidence/) |
 | OpenAPI and Postman | [docs/api/](../../docs/api/) |
 | Diagrams | [docs/diagrams/](../../docs/diagrams/) |
@@ -191,7 +195,7 @@ Evidence that does not exist because the system never ran: `docker-health-check.
 |---|---|
 | All 15 assessments completed and demonstrable | **No**: 09, 10, 11 and 14 are incomplete, 08 relies on mocks |
 | Meaningful commits and no secrets | Local commits; secret search of files and history found none. History reflects a short AI-assisted build |
-| Installs and runs from documented steps | Yes on the build machine; not tried on a clean one |
+| Installs and runs from documented steps | Yes, from a fresh clone on the build machine; not tried on a second machine |
 | Automated tests pass and cover success and failure | Yes, locally |
 | API documentation and diagrams match | Yes (documentation drift is tested; diagrams reviewed) |
 | Deployed with HTTPS and private database | **No** |

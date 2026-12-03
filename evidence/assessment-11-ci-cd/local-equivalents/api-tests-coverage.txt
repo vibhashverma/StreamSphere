@@ -1,82 +1,20 @@
 # API tests with coverage
-# run 2026-12-02T20:47:12Z on commit 2f8c85c (working tree)
+# run 2026-12-03T10:17:28Z on commit 95a45f0 (fresh clone)
+# command: npm run test -w apps/api -- --coverage --coverage.include=src/**   (never-imported files count as uncovered)
 
 
- RUN  v5.1.2 C:/Users/hp/Desktop/StreamSphere/apps/api
+> @streamsphere/api@1.0.0 test
+> vitest run --coverage --coverage.include=src/**
+
+
+ RUN  v5.1.2 ./apps/api
       Coverage enabled with v8
 
- ✓ tests/incidents.test.ts > incident 1: failed transcoding > shows the failure, keeps the title unpublishable, and recovers through an audited retry 504ms
- ✓ tests/incidents.test.ts > incident 2: playback interruption > ends a session whose heartbeats stopped and resumes a new one at the saved position 465ms
- ✓ tests/incidents.test.ts > incident 3: entitlement mismatch > repairs a paying customer who lost the entitlement, with a reason and an audit record 278ms
- ✓ tests/incidents.test.ts > incident 3: entitlement mismatch > also removes access that should no longer exist and stops live playback 287ms
- ✓ tests/incidents.test.ts > incident 4: high CDN and API latency > cuts segment latency with a short positive cache, keeping revocation bounded 6199ms
- ✓ tests/incidents.test.ts > incident 4: high CDN and API latency > fails closed within the timeout when the API stops answering 718ms
- ✓ tests/incidents.test.ts > incident 5: media storage outage > degrades with clear 503s, publishes nothing, and recovers when storage returns 313ms
- ✓ tests/playback.test.ts > concurrent stream limit > never lets parallel starts exceed the plan limit 2506ms
- ✓ tests/playback.test.ts > concurrent stream limit > frees the slot of a session that stopped sending heartbeats 424ms
- ✓ tests/playback.test.ts > concurrent stream limit > limits playback devices but still lets the user sign in and remove one 571ms
- ✓ tests/playback.test.ts > plan limits follow the paid period > drops to the free policy as soon as the period ends, before any sweep runs 443ms
- ✓ tests/playback.test.ts > idempotent authorization > returns the same session for a retried request and re-checks entitlement 250ms
- ✓ tests/playback.test.ts > progress synchronisation > ignores stale and out-of-order updates, including parallel ones 343ms
- ✓ tests/playback.test.ts > progress synchronisation > resumes across devices; the newest session wins and the older one cannot overwrite it 584ms
- ✓ tests/playback.test.ts > progress synchronisation > marks completion at 90% and starts a finished title from the beginning 255ms
- ✓ tests/playback.test.ts > progress synchronisation > validates input 226ms
- ✓ tests/playback.test.ts > subscription lifecycle > moves to grace on a failed renewal, then expires when grace ends 382ms
- ✓ tests/playback.test.ts > subscription lifecycle > support can extend grace only with a reason, and the action is audited 342ms
- ✓ tests/capstone.test.ts > legitimate playback > serves manifest and segments to the authorised device 687ms
- ✓ tests/capstone.test.ts > replaying old links > refuses a copied URL once the subscription has lapsed, even while the token itself is unexpired 372ms
- ✓ tests/capstone.test.ts > replaying old links > refuses heartbeat renewal and revokes the session when the subscription lapses mid-playback 282ms
- ✓ tests/capstone.test.ts > replaying old links > refuses an expired token, allowing only the configured clock skew 312ms
- ✓ tests/capstone.test.ts > replaying old links > ends access immediately on cancellation, refund and sign-out 857ms
- ✓ tests/capstone.test.ts > replaying old links > refuses links for a title that is unpublished or leaves its availability window 612ms
- ✓ tests/capstone.test.ts > tampering and sharing > rejects a changed signature, expiry, asset or path 301ms
- ✓ tests/capstone.test.ts > tampering and sharing > rejects a link used on another device or by another user 485ms
- ✓ tests/capstone.test.ts > tampering and sharing > never exposes storage without a token 208ms
- ✓ tests/capstone.test.ts > tampering and sharing > scopes thumbnail tokens to thumbnails only 249ms
- ✓ tests/capstone.test.ts > tampering and sharing > supports key rotation: old keys verify until removed, new tokens use the new key 197ms
- ✓ tests/capstone.test.ts > manipulated API requests > ignores client-supplied plan, expiry, device and entitlement fields 183ms
- ✓ tests/capstone.test.ts > manipulated API requests > enforces plan tiers 193ms
- ✓ tests/capstone.test.ts > manipulated API requests > keeps admin, editor and media operations away from viewers, and requires step-up 339ms
- ✓ tests/capstone.test.ts > manipulated API requests > rejects unauthenticated and internal calls without the service credential 108ms
- ✓ tests/capstone.test.ts > payment webhooks > rejects bad signatures and replayed old deliveries 150ms
- ✓ tests/capstone.test.ts > payment webhooks > applies concurrent duplicate deliveries exactly once 343ms
- ✓ tests/capstone.test.ts > payment webhooks > cannot revive a cancelled subscription with a late success 205ms
- ✓ tests/capstone.test.ts > payment webhooks > applies an access-removing refund even when it arrives out of order 149ms
- ✓ tests/api.test.ts > authentication > registers, validates input and hides whether an account exists 508ms
- ✓ tests/api.test.ts > authentication > rotates refresh tokens and revokes the login when an old one is reused later 145ms
- ✓ tests/api.test.ts > authentication > refuses a cross-origin refresh 108ms
- ✓ tests/api.test.ts > authentication > rate limits repeated logins 304ms
- ✓ tests/api.test.ts > catalog and metadata > searches and paginates, hiding unpublished and not-yet-available titles 411ms
- ✓ tests/api.test.ts > catalog and metadata > versions metadata with optimistic concurrency and blocks publishing without media 275ms
- ✓ tests/api.test.ts > playlists > rejects duplicates and hides playlists from other users 355ms
- ✓ tests/api.test.ts > dependencies and errors > answers recommendations from a popularity fallback when the service is down 306ms
- ✓ tests/api.test.ts > dependencies and errors > uses the ranking service and never returns a title it invents 200ms
- ✓ tests/api.test.ts > dependencies and errors > retries failed e-mail with backoff and gives up as dead 238ms
- ✓ tests/api.test.ts > dependencies and errors > returns safe errors with request ids and no internals 18ms
- ✓ tests/api.test.ts > dependencies and errors > exposes health, readiness and metrics 24ms
- ✓ tests/api.test.ts > API documentation stays in step with the routes > documents every registered operation 33ms
- ✓ tests/api.test.ts > API documentation stays in step with the routes > matches the committed openapi.json 51ms
- ✓ tests/admin.test.ts > administration > disables an account: playback and sign-in stop, and the reason is audited 770ms
- ✓ tests/admin.test.ts > administration > refuses self-lockout and validates policy changes 42ms
- ✓ tests/admin.test.ts > administration > lists users and reports dependencies, labelling mocked integrations 18ms
- ✓ tests/admin.test.ts > subscription support > finds a customer and revokes their sessions with a reason 252ms
- ✓ tests/admin.test.ts > subscription support > stays inside its role 260ms
- ✓ tests/admin.test.ts > viewing analytics > is available to permitted staff only and survives the analytics service being down 171ms
- ✓ tests/media.test.ts > upload > resumes, rejects corrupt chunks and creates exactly one job under concurrent completion 353ms
- ✓ tests/media.test.ts > upload > fails an upload whose content does not match the declared checksum 124ms
- ✓ tests/media.test.ts > upload > validates file names, sizes and roles 190ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > does not create a second job for the same asset and profile 99ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > can claim a new job at once even when the application clock is behind the database clock 67ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > gives one job to only one of many concurrent workers 124ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > fences a crashed worker: after lease expiry only the new holder can publish 173ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > refuses to publish when outputs are missing from storage 197ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > backs off, dead-letters after the last attempt and recovers through an audited retry 170ms
- ✓ tests/media.test.ts > processing jobs are retry-safe > cancels a running job and takes the lease away 95ms
 
  Test Files  6 passed (6)
       Tests  67 passed (67)
-   Start at  02:17:17
-   Duration  55.07s (tests 69%, import 29%, transform 2%)
+   Start at  15:47:33
+   Duration  94.16s (tests 65%, import 33%, worker 1%, transform 1%)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
@@ -134,3 +72,4 @@ Branches     : 63.71% ( 539/846 )
 Functions    : 72.01% ( 229/318 )
 Lines        : 74.01% ( 923/1247 )
 ================================================================================
+exit 0

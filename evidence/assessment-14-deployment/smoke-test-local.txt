@@ -1,4 +1,5 @@
-Smoke test of http://127.0.0.1:3600 at 2026-12-02T20:52:30.390Z
+# smoke test of the stack started from a fresh clone of commit 95a45f0
+Smoke test of http://127.0.0.1:3600 at 2026-12-03T10:13:19.682Z
 PASS  web page served
 PASS  public API: plans
 PASS  protected API refuses anonymous calls

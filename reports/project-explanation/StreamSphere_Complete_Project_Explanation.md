@@ -440,6 +440,8 @@ Coverage: API about 70 percent of statements and 74 percent of lines, counting n
 
 ### 19.1 Local without Docker (Verified, Windows PowerShell)
 
+These steps were followed from a fresh clone on the build machine, then the tests, smoke test and browser tests passed. They were not tried on a second machine.
+
 ```
 npm ci
 python -m venv .venv
@@ -512,7 +514,7 @@ No assessment has been committed to a GitHub repository, which the handbook requ
 
 ## 23. Demonstration Guide
 
-Video: `videos/final-demo/StreamSphere_Project_Demo.mp4`, recorded from the running application with captions (no audio); chapter times in `CHAPTERS.md`.
+Video: `videos/final-demo/StreamSphere_Project_Demo.mp4`, 12 minutes 37 seconds, recorded from the running application with captions (no audio). One real frame is held for 6 extra seconds because the recorder lagged; chapter times and that note are in `CHAPTERS.md`.
 
 | Step | Account | Show |
 |---|---|---|

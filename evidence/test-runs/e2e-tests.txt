@@ -1,5 +1,5 @@
-$ npm run e2e -w apps/web
-captured 2026-12-03T07:14:15Z
+$ npm run e2e -w apps/web   (fresh clone of commit 95a45f0)
+captured 2026-12-03T10:12:08Z
 
 > @streamsphere/web@1.0.0 e2e
 > playwright test --reporter=list
@@ -7,13 +7,13 @@ captured 2026-12-03T07:14:15Z
 
 Running 5 tests using 1 worker
 
-(node:22136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:7488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 e2e\journey.spec.ts:25:1 › subscribe, play, resume, then lose access when the subscription lapses (26.1s)
-  ok 2 e2e\journey.spec.ts:80:1 › a copied link is refused without the device key, and viewers cannot open staff screens (3.4s)
-  ok 3 e2e\journey.spec.ts:94:1 › shows a recoverable error when segments fail mid-stream (4.6s)
-  ok 4 e2e\journey.spec.ts:107:1 › content editors can publish and unpublish from the studio, and see why publishing is refused (3.5s)
-  ok 5 e2e\journey.spec.ts:124:1 › staff consoles load for their roles (13.8s)
+  ok 1 e2e\journey.spec.ts:25:1 › subscribe, play, resume, then lose access when the subscription lapses (26.9s)
+  ok 2 e2e\journey.spec.ts:80:1 › a copied link is refused without the device key, and viewers cannot open staff screens (3.8s)
+  ok 3 e2e\journey.spec.ts:94:1 › shows a recoverable error when segments fail mid-stream (4.0s)
+  ok 4 e2e\journey.spec.ts:107:1 › content editors can publish and unpublish from the studio, and see why publishing is refused (4.1s)
+  ok 5 e2e\journey.spec.ts:124:1 › staff consoles load for their roles (13.7s)
 
-  5 passed (55.0s)
+  5 passed (56.6s)
 exit 0

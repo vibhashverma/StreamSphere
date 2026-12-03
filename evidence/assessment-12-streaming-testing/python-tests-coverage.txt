@@ -1,46 +1,14 @@
 # python tests with coverage
-# run 2026-12-02T20:38:21Z on commit 2f8c85c (working tree)
+# run 2026-12-03T10:19:30Z on commit 95a45f0 (fresh clone); coverage excludes the test files themselves
 
-============================= test session starts =============================
-platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\StreamSphere\.venv\Scripts\python.exe
-rootdir: c:\Users\hp\Desktop\StreamSphere
-configfile: pyproject.toml
-plugins: anyio-4.16.0
-collecting ... collected 25 items
-
-apps/media-worker/tests/test_pipeline.py::test_end_to_end_with_real_ffmpeg PASSED [  4%]
-apps/media-worker/tests/test_pipeline.py::test_duplicate_delivery_reuses_verified_output PASSED [  8%]
-apps/media-worker/tests/test_pipeline.py::test_partial_output_is_replaced PASSED [ 12%]
-apps/media-worker/tests/test_pipeline.py::test_storage_write_failure_publishes_nothing PASSED [ 16%]
-apps/media-worker/tests/test_pipeline.py::test_invalid_content_is_rejected_permanently[data0] PASSED [ 20%]
-apps/media-worker/tests/test_pipeline.py::test_invalid_content_is_rejected_permanently[data1] PASSED [ 24%]
-apps/media-worker/tests/test_pipeline.py::test_truncated_file_is_rejected PASSED [ 28%]
-apps/media-worker/tests/test_pipeline.py::test_checksum_mismatch_is_retryable PASSED [ 32%]
-apps/media-worker/tests/test_pipeline.py::test_missing_storage_volume_is_retryable PASSED [ 36%]
-apps/media-worker/tests/test_pipeline.py::test_cancellation_publishes_nothing PASSED [ 40%]
-apps/media-worker/tests/test_pipeline.py::test_limits_sniffing_and_ladder PASSED [ 44%]
-apps/media-worker/tests/test_worker.py::test_idle_when_there_is_no_work PASSED [ 48%]
-apps/media-worker/tests/test_worker.py::test_success_and_failure_classification PASSED [ 52%]
-apps/media-worker/tests/test_worker.py::test_completion_is_repeated_after_a_server_error PASSED [ 56%]
-apps/media-worker/tests/test_worker.py::test_lost_lease_cancels_processing_and_publishes_nothing PASSED [ 60%]
-apps/media-worker/tests/test_worker.py::test_shutdown_releases_the_job_for_retry PASSED [ 64%]
-apps/recommendations/tests/test_recommendations.py::test_new_users_get_popular_and_editorial_picks PASSED [ 68%]
-apps/recommendations/tests/test_recommendations.py::test_affinity_ranks_favourite_genre_and_excludes_finished PASSED [ 72%]
-apps/recommendations/tests/test_recommendations.py::test_unfinished_titles_are_suggested_again PASSED [ 76%]
-apps/recommendations/tests/test_recommendations.py::test_deterministic_with_stable_tie_break PASSED [ 80%]
-apps/recommendations/tests/test_recommendations.py::test_validation_and_authentication PASSED [ 84%]
-apps/recommendations/tests/test_recommendations.py::test_not_ready_without_credentials PASSED [ 88%]
-apps/recommendations/tests/test_recommendations.py::test_unexpected_failure_is_safe PASSED [ 92%]
-apps/recommendations/tests/test_recommendations.py::test_analytics_sample PASSED [ 96%]
-apps/recommendations/tests/test_recommendations.py::test_recommendation_sample PASSED [100%]
-
+.........................                                                [100%]
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
-  C:\Users\hp\Desktop\StreamSphere\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  .\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 25 passed, 1 warning in 6.13s ========================
+25 passed, 1 warning in 9.96s
 Name                                          Stmts   Miss  Cover
 -----------------------------------------------------------------
 apps\media-worker\main.py                        34     34     0%
@@ -62,3 +30,4 @@ apps\recommendations\services\analytics.py       14      0   100%
 apps\recommendations\services\ranking.py         48      0   100%
 -----------------------------------------------------------------
 TOTAL                                           641    124    81%
+exit 0
