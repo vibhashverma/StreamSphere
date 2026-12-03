@@ -17,6 +17,8 @@ prepared procedure and what was verified locally.
 
 ## Procedure
 
+For a MilesWeb VPS, follow the step-by-step [deploy-milesweb.md](deploy-milesweb.md).
+
 1. A Linux VM with Docker; open only ports 80 and 443; point a DNS `A` record at it.
 2. Clone the repository; create `.env.staging` with new random secrets, `POSTGRES_PASSWORD`,
    `DOMAIN`, `WEB_ORIGIN=https://<domain>`.

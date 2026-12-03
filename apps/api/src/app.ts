@@ -13,7 +13,8 @@ import { API_PREFIX, allRoutes } from './routes';
 export function createApp(ctx: Context) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 'loopback');
+  // Loopback for local runs; private ranges for the reverse proxy on the container network.
+  app.set('trust proxy', ['loopback', 'uniquelocal']);
   app.use(helmet({ contentSecurityPolicy: false }));
 
   app.use((req, res, next) => {

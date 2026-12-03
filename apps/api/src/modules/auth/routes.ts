@@ -31,7 +31,7 @@ const device = z.object({
 function setCookie(ctx: Context, res: Response, value: string) {
   res.cookie(COOKIE, value, {
     httpOnly: true,
-    secure: ctx.config.production,
+    secure: ctx.config.production || ctx.config.webOrigin.startsWith('https://'),
     sameSite: 'strict',
     path: COOKIE_PATH,
     maxAge: REFRESH_DAYS * 86400_000,

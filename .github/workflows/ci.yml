@@ -139,4 +139,39 @@ jobs:
           load: true
           tags: streamsphere/${{ matrix.name }}:${{ github.sha }}
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with: { image-ref: 'streamsphere/${{ matrix.name }}:${{ github.sha }}', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
+        with: { image-ref: 'streamsphere/${{ matrix.name }}:${{ github.sha }}', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true, format: json, output: trivy.json }
+      - name: List the findings
+        if: failure() && hashFiles('trivy.json') != ''
+        run: |
+          list=$(jq -r '.Results[]? | .Target as $t | .Vulnerabilities[]? | "\(.Severity) \(.PkgName) \(.InstalledVersion) -> \(.FixedVersion) \(.VulnerabilityID) [\($t)]"' trivy.json | sort -u | head -40)
+          echo "$list"
+          echo "::error title=Image vulnerabilities::$(echo "$list" | awk '{printf "%s%%0A", $0}')"
+
+  containers:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Create a throwaway environment file
+        run: |
+          node scripts/init-env.mjs
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)" >> .env
+      - run: docker compose --env-file .env up -d --build --wait --wait-timeout 300
+      - run: docker compose --env-file .env --profile seed run --rm seed
+      - run: node scripts/smoke.mjs
+      - name: Record container health and users
+        run: |
+          mkdir -p ci-artifacts
+          docker compose --env-file .env ps | tee ci-artifacts/container-health.txt
+          docker compose --env-file .env exec -T api id | tee -a ci-artifacts/container-health.txt
+      - name: Show service logs
+        if: failure()
+        run: |
+          logs=$(docker compose --env-file .env logs --no-color --tail 12 2>&1 | cut -c1-300 | tail -60)
+          echo "$logs"
+          echo "::error title=Container logs::$(echo "$logs" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: container-health, path: ci-artifacts, if-no-files-found: ignore }

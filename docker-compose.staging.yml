@@ -1,6 +1,9 @@
 # Staging: the base stack behind the TLS proxy, with synthetic data allowed.
 #   docker compose --env-file .env.staging -f docker-compose.yml -f docker-compose.staging.yml up -d --build
 services:
+  # A reachable server must not use the demo password that is published in this repository.
+  seed:
+    environment: { SEED_PASSWORD: '${SEED_PASSWORD:?set SEED_PASSWORD}' }
   web:
     ports: !reset []
   proxy:
