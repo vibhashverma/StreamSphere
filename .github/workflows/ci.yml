@@ -1,4 +1,3 @@
-# STATUS: not yet executed on GitHub (no remote is configured). The same commands were run locally.
 name: ci
 
 on:
@@ -114,13 +113,14 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
       - name: Filesystem and configuration scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: { scan-type: fs, scanners: 'vuln,misconfig', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
 
   images:
     runs-on: ubuntu-latest
     needs: [static, test]
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { name: api, file: docker/node.Dockerfile, args: APP=api }
@@ -138,5 +138,5 @@ jobs:
           build-args: ${{ matrix.args }}
           load: true
           tags: streamsphere/${{ matrix.name }}:${{ github.sha }}
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: { image-ref: 'streamsphere/${{ matrix.name }}:${{ github.sha }}', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
