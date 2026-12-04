@@ -5,7 +5,16 @@ An educational OTT platform: publish test media, process it into HLS, sell acces
 
 > Synthetic data and generated test media only. Payments, e-mail and the CDN are **mocks**.
 > Signed URLs are access control, **not DRM**.
-> A free [demo](https://streamsphere-demo.onrender.com) is live ([how](docs/deploy-render.md)); it resets on restart.
+
+## Live demo
+
+**https://streamsphere-demo.onrender.com**
+
+- Register a new account on the site to try it. Use made-up details; payment is a mock.
+- The passwords of the seeded demo accounts on the live site are private.
+- It is a free single-container demo ([how it is deployed](docs/deploy-render.md)): it may respond
+  slowly, and all data resets whenever it restarts or is redeployed.
+- Checks run against it: [live-check-render.txt](evidence/assessment-14-deployment/live-check-render.txt).
 
 ## Prerequisites
 
