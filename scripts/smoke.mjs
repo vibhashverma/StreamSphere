@@ -35,6 +35,7 @@ console.log(`Smoke test of ${base} at ${new Date().toISOString()}`);
 check('web page served', (await call('/login')).status === 200);
 check('public API: plans', (await call('/api/v1/plans')).status === 200);
 check('protected API refuses anonymous calls', (await call('/api/v1/me/subscription')).status === 401);
+check('internal endpoints are not reachable through the web address', (await call('/api/v1/internal/jobs/claim', { method: 'POST' })).status === 404);
 const login = await call('/api/v1/auth/login', { body: { email, password, device: { name: 'Smoke test', platform: 'web' } } });
 check('sign in', login.status === 200, `HTTP ${login.status}`);
 if (login.status === 200) {

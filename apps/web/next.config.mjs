@@ -8,6 +8,8 @@ export default {
   // The browser talks to one origin: this proxy locally, the reverse proxy in deployment.
   async rewrites() {
     return [
+      // Service-to-service endpoints are not forwarded to the API. First match wins.
+      { source: '/api/v1/internal/:path*', destination: '/not-found' },
       { source: '/api/:path*', destination: `${api}/api/:path*` },
       { source: '/media/t/:path*', destination: `${edge}/media/t/:path*` },
     ];
