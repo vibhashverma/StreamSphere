@@ -1,5 +1,12 @@
 # Release notes
 
+## Unreleased — 2026-12-04
+
+- CI passes on GitHub, including container, image scan and demo jobs.
+- Added a migration step, VPS guide and a single-container demo for Render (https://streamsphere-demo.onrender.com).
+- Fixed: the demo forwarded internal service endpoints to the internet (still token protected).
+- Updated base image packages and removed unneeded package managers to clear image scan findings.
+
 ## 1.0.0 — 2026-12-03 (local release; not deployed)
 
 ### Features

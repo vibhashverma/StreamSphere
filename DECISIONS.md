@@ -25,6 +25,6 @@
 | Payment provider | Signed-webhook sandbox | **Mocked** |
 | E-mail provider | Outbox writing `.eml` files | **Mocked** |
 | FFmpeg / ffprobe | Bundled FFmpeg; metadata parsed from it; `TRANSCODER=mock` for CI | Real transcoding verified; ffprobe path not verified |
-| Docker | Local multi-process script | Container files **not executed** |
-| GitHub Actions | Same commands run locally | Workflows **not executed** |
-| Cloud deployment | Written procedure and configuration | **Not deployed** |
+| Docker | Local multi-process script | Containers built and run in GitHub Actions only |
+| GitHub Actions | Same commands run locally | CI passes on GitHub; deployment workflow never ran |
+| Cloud deployment | Written procedure and configuration | Single-container demo on Render; **no staging** |

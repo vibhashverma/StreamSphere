@@ -166,7 +166,7 @@ def main():
         c.drawString(18 * mm, h - 100 * mm, "Complete Project Explanation")
         y = h - 138 * mm
         for heading, text in [("Summary", meta["summary"]), ("Technologies", meta["tech"]), ("Completion date", meta["date"]),
-                              ("Important", "Synthetic data and test media only. CDN, payments and e-mail are mocks. Signed URLs are not DRM. Nothing is deployed.")]:
+                              ("Important", "Synthetic data and test media only. CDN, payments and e-mail are mocks. Signed URLs are not DRM. Online is a demo only.")]:
             for flow in (Paragraph(heading, H3), Paragraph(text, base)):
                 _, used = flow.wrap(WIDTH, 100 * mm)
                 y -= used + flow.getSpaceBefore()
@@ -179,7 +179,7 @@ def main():
         c.setFillColor(GREY)
         c.drawString(18 * mm, h - 12 * mm, "StreamSphere — Complete Project Explanation")
         c.drawRightString(w - 18 * mm, h - 12 * mm, "Project 14")
-        c.drawString(18 * mm, 10 * mm, "Educational project · synthetic data · not deployed")
+        c.drawString(18 * mm, 10 * mm, "Educational project · synthetic data")
         c.drawRightString(w - 18 * mm, 10 * mm, f"Page {doc.page}")
         c.setStrokeColor(colors.HexColor("#cbd5e1"))
         c.line(18 * mm, h - 14 * mm, w - 18 * mm, h - 14 * mm)

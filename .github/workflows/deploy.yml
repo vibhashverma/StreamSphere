@@ -1,5 +1,5 @@
 # Staging deploys after CI succeeds on main; production waits for a reviewer approval configured on
-# the "production" environment. STATUS: never executed — no host, domain or secrets exist.
+# the "production" environment. STATUS: has never deployed — no staging host or secrets exist.
 name: deploy
 
 on:

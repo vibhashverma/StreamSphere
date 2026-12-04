@@ -15,11 +15,13 @@
 
 ## Open: needs software, accounts or hosting this machine does not have
 
-- [ ] Run the Redis adapter against a real Redis server
+- [ ] Prove the Redis adapter is used against a real Redis server
 - [ ] Run the S3 adapters against MinIO or AWS S3
-- [ ] Build and run the container images; capture container health evidence
-- [ ] Push to GitHub, run the workflows, enable branch protection, replace CODEOWNERS placeholders
-- [ ] Deploy behind a real domain with HTTPS; add monitoring and off-host backups
+- [x] Build and run the container images (in GitHub Actions)
+- [x] Push to GitHub and pass the CI workflow
+- [ ] Enable branch protection, replace CODEOWNERS placeholders, use a pull request
+- [x] Free HTTPS demo on Render
+- [ ] Deploy a staging environment with a domain; add monitoring and off-host backups
 - [ ] Get evaluator approval for the PostgreSQL job queue in place of BullMQ
 - [ ] Try the setup steps on a second machine (a fresh clone on this machine passed)
 - [ ] Learner: rehearse the live technical review

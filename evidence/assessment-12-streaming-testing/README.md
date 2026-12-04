@@ -47,7 +47,7 @@ Design decisions: [docs/testing.md](../../docs/testing.md), [DECISIONS.md](../..
 - [x] Captured test runs included (copies of the full runs)
 - [x] Invalid input and failures handled with safe errors
 - [x] Assessment README with setup, design and usage
-- [ ] Committed to a GitHub repository (local Git only; no remote)
+- [x] Committed to a GitHub repository (https://github.com/vibhashverma/StreamSphere)
 - [ ] Learner can explain, demonstrate and change it (for the learner to confirm)
 
 ## Limitations

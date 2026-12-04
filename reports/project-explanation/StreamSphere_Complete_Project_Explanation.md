@@ -2,7 +2,7 @@
 title: StreamSphere
 subtitle: Video content, playback entitlements and subscription platform
 meta: Project 14 · Media and Entertainment / OTT Streaming · 15 mandatory assessments
-date: Completed 3 December 2026 (local release; not deployed)
+date: Updated 4 December 2026 (live demo; no staging deployment)
 summary: An educational OTT platform in which staff publish test media, a Python worker turns it into adaptive streams, viewers subscribe through a payment sandbox, and protected content plays only while the server still considers the viewer entitled.
 tech: Next.js · React · TypeScript · Express · PostgreSQL · Python · FastAPI · FFmpeg · Vitest · pytest · Playwright
 ---
@@ -15,7 +15,7 @@ Every claim in this document carries one of three labels:
 
 | Label | Meaning |
 |---|---|
-| **Verified** | Run on the build machine; captured output or screenshots are in the repository |
+| **Verified** | Run on the build machine, in GitHub Actions or on the live demo; output is recorded in the repository |
 | **Sandbox-Mock** | Works, but stands in for a real external service |
 | **Not executed** | Written or planned, never run; treat as untested |
 
@@ -24,8 +24,10 @@ Every claim in this document carries one of three labels:
 | Application, database, media processing, recommendations | Verified |
 | API, edge, component, Python and browser tests | Verified |
 | CDN, payment provider, e-mail | Sandbox-Mock |
-| Redis adapter, S3 adapters, Docker images, GitHub Actions | Not executed |
-| GitHub repository, deployment, domain, HTTPS | Not executed (not done) |
+| Docker images and Compose, GitHub Actions CI | Verified on GitHub |
+| HTTPS demo on Render | Verified |
+| Redis adapter, S3 adapters, deployment workflow | Not executed or not proven |
+| Staging deployment, custom domain, monitoring | Not executed |
 
 All data is synthetic and all video is generated test media. No real payment is possible. Signed URLs are access control and **are not DRM**. Recommendations are published rules and **are not machine learning**.
 
@@ -54,7 +56,7 @@ All data is synthetic and all video is generated test media. No real payment is 
 | Accessibility | Semantic controls, labelled fields, visible errors, loading and empty states | Verified by component and browser tests only |
 | Observability | JSON logs with request ids, `/health`, `/ready`, `/metrics` | Verified; no monitoring system |
 | Data integrity | Constraints, transactions, state machines, append-only audit, backup and restore | Verified locally |
-| HTTPS in deployed environments | Caddy configuration | Not executed |
+| HTTPS in deployed environments | Render demo; Caddy configuration for staging | Verified on the demo only |
 
 ### 3.3 The fifteen assessments
 
@@ -117,12 +119,12 @@ The API enforces these on every request. Hiding a button is never the control. S
 | Core backend | Node.js, Express, REST | Node 22, Express 5 | Verified |
 | Python service | Python 3, FastAPI, Pydantic, pytest | Python 3.13 | Verified |
 | Database | PostgreSQL, justified query layer | PostgreSQL 18, parameterised SQL with `pg` | Verified |
-| Cache and jobs | Redis; BullMQ or Python jobs | PostgreSQL lease queue and Python worker; Redis adapter with in-process fallback | **Redis Not executed; BullMQ not used** |
+| Cache and jobs | Redis; BullMQ or Python jobs | PostgreSQL lease queue and Python worker; Redis adapter with in-process fallback | **Redis use not proven; BullMQ not used** |
 | Authentication | JWT/session, refresh, revocation, RBAC | Access JWT, rotating refresh cookie, RBAC and ownership checks | Verified |
 | Testing | Vitest/Jest, RTL, Supertest, pytest, HTTPX, Playwright | All used | Verified |
-| DevOps | Git, GitHub, Docker, Compose, Actions | Local Git; files for Docker and Actions | **GitHub, Docker, Actions Not executed** |
+| DevOps | Git, GitHub, Docker, Compose, Actions | All used; CI passes | Verified on GitHub; no branch protection |
 | API documentation | OpenAPI and Postman | Generated from route definitions | Verified |
-| Hosting | VM or managed host, DNS, HTTPS, proxy, backups, monitoring | Configuration prepared | **Not deployed** |
+| Hosting | VM or managed host, DNS, HTTPS, proxy, backups, monitoring | Free single-container demo; staging configuration prepared | **Demo only** |
 
 The handbook requires evaluator approval for substitute technology. The PostgreSQL job queue in place of BullMQ, and the in-process fallback in place of Redis, need that approval; the reasons are in `DECISIONS.md`.
 
@@ -322,7 +324,7 @@ Finished titles are excluded and ties break by id. Each item returns its signals
 | Payments | sandbox calling a signed webhook | Sandbox-Mock; no money, no card data | 3 attempts; event de-duplication; ordering |
 | E-mail | outbox writing `.eml` files | Sandbox-Mock; nothing is sent | backoff, dead after 5, unique key |
 | Recommendations | HTTP service | Verified | 1.5 s, 2 attempts, fallback |
-| Cache and rate limits | Redis adapter or in-process | in-process Verified; Redis Not executed | database stays authoritative |
+| Cache and rate limits | Redis adapter or in-process | in-process Verified; Redis use not proven | database stays authoritative |
 
 Webhook header: `x-sandbox-signature: t=<unix seconds>,v1=<HMAC-SHA256 of "t.body">`, accepted within 300 seconds and compared in constant time.
 
@@ -432,7 +434,8 @@ Playback walk-through: sign in; read the title and its access decision; `POST /p
 | Mutation check | 12 of 12 detected | Verified |
 | Backup and restore verification | passed | Verified |
 | Local smoke test | 9 of 9 passed | Verified |
-| GitHub Actions, Gitleaks, Trivy | | Not executed |
+| GitHub Actions, Gitleaks, Trivy | all CI jobs passed | Verified |
+| Live demo checks | 14 of 14 passed | Verified |
 
 Coverage: API about 70 percent of statements and 74 percent of lines, counting never-imported entry points; Python 81 percent of statements. Edge and web coverage were not measured. Load, soak, cross-browser and screen-reader testing were not done.
 
@@ -457,9 +460,9 @@ npm run db:seed        (in a second terminal)
 
 Open http://127.0.0.1:3600. The stack refuses to start if one of its ports is busy. Demo accounts end in `@streamsphere.test` (viewer, basic, expired, grace, new, editor, ops, support, admin) with the local seed password documented in the README. They exist only in the seeded local database.
 
-### 19.2 Containers (Not executed)
+### 19.2 Containers (Verified in GitHub Actions)
 
-Dockerfiles for web, API/edge, worker and recommendations run as non-root; Compose defines health checks, volumes, resource limits and unpublished database and cache, with local, staging and production-like variants. **Docker is not installed on the build machine, so no image was built and no container ran.** Only the YAML structure was checked.
+Dockerfiles for web, API/edge, worker and recommendations run as non-root; Compose defines health checks, volumes, resource limits and unpublished database and cache, with local, staging and production-like variants. Docker is not installed on the build machine. In GitHub Actions the images are built and scanned, and the Compose stack is started, seeded and smoke tested. The production override has not been run.
 
 ## 20. Git and CI/CD
 
@@ -468,27 +471,37 @@ Dockerfiles for web, API/edge, worker and recommendations run as non-root; Compo
 | Local Git history with conventional commits | Verified |
 | Versioned migrations, metadata and processing profiles; changelog | Verified |
 | CODEOWNERS and pull request template with security checklist | Written; placeholder team names |
-| GitHub repository and branch protection | Not executed |
-| CI workflow: static, test, end to end, security, images | Not executed |
+| [GitHub repository](https://github.com/vibhashverma/StreamSphere) | Verified |
+| Branch protection and pull requests | Not executed |
+| CI workflow: static, test, end to end, security, images, containers, demo | Verified |
 | Deploy workflow: staging smoke test, approval-gated production | Not executed |
 
 The commit history was created during a short AI-assisted build, so timestamps do not show a long development period.
 
 ## 21. Deployment
 
-**Nothing is deployed.** There is no host, domain, certificate or live URL.
+A **demo** is live at https://streamsphere-demo.onrender.com. It runs the whole project in one free container: database, API, edge,
+recommendations, worker and web. It resets to the seeded data on every restart or deploy. It is not
+the staging environment the handbook describes.
 
-| Item | Prepared | Actually verified |
+On the live address, a throwaway account was refused playback without a subscription, played video
+after a mock payment, was refused without its device key, and was refused its old link after the
+subscription ended: 14 of 14 checks passed. The first run found the internal service endpoints
+reachable (they still required secret tokens); they were blocked, redeployed and rechecked.
+
+| Item | Staging preparation | Live demo |
 |---|---|---|
-| HTTPS and reverse proxy | Caddy configuration; internal paths blocked | no |
-| Private database and storage | no published ports | no |
-| Object storage and CDN cache rules | S3 settings; edge cache headers | headers only |
-| Secrets | untracked env files; weak values refused at startup | startup check |
-| Monitoring | health, readiness, metrics, JSON logs | locally |
-| Backups | backup script and restore verification | locally |
-| Worker resource limits | Compose limits | no |
+| HTTPS | Caddy configuration | provided by Render, Verified |
+| Private database | no published ports | listens only inside the container |
+| Object storage and CDN | S3 settings; edge cache headers | none; edge mock |
+| Secrets | untracked env files | random per start; demo password generated by Render |
+| Monitoring | health, readiness, metrics, JSON logs | host health check only |
+| Backups | script and restore verification, local | none |
+| Worker resource limits | Compose limits | the single free instance |
 
-To deploy: provision a Linux VM with Docker, point DNS at it, create the environment file with new secrets, start the staging Compose files, run the smoke test against the HTTPS address, confirm the database port is closed, and schedule backups.
+To deploy staging: provision a Linux VM with Docker, point DNS at it, create the environment file
+with new secrets, start the staging Compose files, run the smoke test against the HTTPS address,
+confirm the database port is closed, and schedule backups.
 
 ## 22. Assessment Completion
 
@@ -497,20 +510,20 @@ To deploy: provision a Linux VM with Docker, point DNS at it, create the environ
 | 01 | Frontend | assessment-01-streaming-frontend | Chrome only |
 | 02 | Backend APIs | assessment-02-streaming-backend-apis | single instance |
 | 03 | Database | assessment-03-media-database | small data set |
-| 04 | Security | assessment-04-streaming-security | no HTTPS, no external test |
+| 04 | Security | assessment-04-streaming-security | no external test |
 | 05 | Media processing | assessment-05-python-media-processing | ffprobe not exercised |
 | 06 | Recommendations | assessment-06-fastapi-recommendations | synthetic data |
 | 07 | Session engine | assessment-07-playback-session-engine | devices simulated on one machine |
 | 08 | Integrations | assessment-08-media-integrations | mocks; S3 not run |
-| 09 | Docker | assessment-09-docker | never built or run |
-| 10 | Git workflow | assessment-10-git-workflow | no remote or protection |
-| 11 | CI/CD | assessment-11-ci-cd | never run |
+| 09 | Docker | assessment-09-docker | run in CI only |
+| 10 | Git workflow | assessment-10-git-workflow | no branch protection or pull requests |
+| 11 | CI/CD | assessment-11-ci-cd | deployment workflow never ran |
 | 12 | Testing | assessment-12-streaming-testing | no load testing |
 | 13 | API documentation | assessment-13-api-documentation | Postman not run |
-| 14 | Deployment | assessment-14-deployment | not deployed |
+| 14 | Deployment | assessment-14-deployment | demo only, no staging |
 | 15 | Incidents | assessment-15-incident-simulation | simulated locally |
 
-No assessment has been committed to a GitHub repository, which the handbook requires.
+The work is in the public repository https://github.com/vibhashverma/StreamSphere.
 
 ## 23. Demonstration Guide
 
@@ -575,19 +588,19 @@ With an API that never answers, the edge returned 503 after its timeout (535 ms 
 
 - Signed URLs are **not DRM**; media segments are not encrypted.
 - CDN, payment provider and e-mail are mocks.
-- Required stack items unmet or unverified: Redis never ran, BullMQ is not used, S3 never ran, Docker never ran, GitHub and GitHub Actions were never used, nothing is hosted.
+- Required stack items unmet or unverified: Redis use is not proven, BullMQ is not used, S3 never ran, there is no staging deployment and no protected branch.
 - `docker-health-check.png` and `ci-pipeline-result.png` do not exist because those systems never ran.
 - The in-process cache and rate limiter are correct only for one API instance.
 - Upload assembly happens in memory (500 MB limit). One edge and one database.
 - Playback needs hls.js. Test media has no captions.
 - Recommendations are rules on synthetic data.
 - Only Google Chrome was tested; no load or assistive-technology testing.
-- Built with an AI coding assistant. The assistant's permission system refused a command that would have downloaded and run a third-party Redis build, so Redis stayed unverified.
+- Built with an AI coding assistant. The assistant's permission system refused a command that would have downloaded and run a third-party Redis build, so Redis was never run locally.
 
 ## 27. Future Improvements
 
 1. Run Redis and object storage for real and run the same tests against them.
-2. Build and run the containers; push to GitHub; run the pipeline; protect `main`.
+2. Protect `main`, work through pull requests, and deploy a staging environment.
 3. Deploy with HTTPS, monitoring, alerting and off-host backups.
 4. Replace the edge mock with a real CDN that performs the same checks.
 5. Add DRM through a licensed service if content protection is required.
@@ -603,7 +616,7 @@ StreamSphere is a small streaming platform. Staff upload test video, a Python wo
 
 ### 28.2 Two minutes
 
-Next.js is only the interface. Express owns the business rules and all data in PostgreSQL. Media lives in private storage that only the edge can serve. To play, the browser asks the API, which locks the user row, checks entitlement, window, asset, device and stream limits, creates a session and signs a 120 second token. The edge verifies the token and asks the API whether the session is still entitled, caching the answer for at most a second and refusing if it cannot ask. Heartbeats renew the token. Processing jobs are leased with a fencing token and are unique per asset and profile, so duplicates and crashes are harmless. FastAPI ranks content with published weights. I can show tests that attack the links and a mutation check proving the tests notice when a guard is removed. The CDN, payments and e-mail are mocks, and nothing is deployed.
+Next.js is only the interface. Express owns the business rules and all data in PostgreSQL. Media lives in private storage that only the edge can serve. To play, the browser asks the API, which locks the user row, checks entitlement, window, asset, device and stream limits, creates a session and signs a 120 second token. The edge verifies the token and asks the API whether the session is still entitled, caching the answer for at most a second and refusing if it cannot ask. Heartbeats renew the token. Processing jobs are leased with a fencing token and are unique per asset and profile, so duplicates and crashes are harmless. FastAPI ranks content with published weights. I can show tests that attack the links and a mutation check proving the tests notice when a guard is removed. The CDN, payments and e-mail are mocks, and what is online is a single-container demo, not a staging environment.
 
 ### 28.3 Five minutes: trace one playback request
 
@@ -632,7 +645,7 @@ Next.js is only the interface. Express owns the business rules and all data in P
 | Why a row lock? | Counting then inserting is a race; locking the user serialises one user's authorisations. |
 | What makes jobs retry-safe? | A unique job per asset and profile, lease tokens, verified staging output, atomic promotion, idempotent completion. |
 | Why no ORM? | Locks, `SKIP LOCKED`, partial indexes and triggers carry correctness and are clearer in SQL. |
-| Why not Redis or BullMQ? | Redis was unavailable; the queue lives in PostgreSQL so it is transactional with the data. This deviates from the stack and needs evaluator approval. |
+| Why not Redis or BullMQ? | Redis was unavailable on the build machine; the queue lives in PostgreSQL so it is transactional with the data. This deviates from the stack and needs evaluator approval. |
 | Are recommendations AI? | No, weighted rules with visible reasons. |
 | How do you rotate keys? | Add a new key id, switch the active id, wait past the token lifetime, remove the old key. |
 | Where could it fail at scale? | In-process cache and limiter, in-memory upload assembly, one edge and one database. |
@@ -645,4 +658,4 @@ Next.js is only the interface. Express owns the business rules and all data in P
 
 ## 29. Conclusion
 
-The application runs locally from documented commands, and its critical behaviour is tested against a real database, real media processing and a real browser. The capstone requirement is met in that environment. What is missing is stated plainly: Redis, object storage, containers, a GitHub repository, pipeline runs and a deployment. Closing those gaps needs software, accounts and hosting that were not available, and the learner should finish them and rehearse the live review before submitting.
+The application runs locally from documented commands, and its critical behaviour is tested against a real database, real media processing and a real browser. The capstone requirement is met in that environment. GitHub Actions also runs the tests and containers, and a demo is live over HTTPS. What is missing is stated plainly: proof of Redis use, object storage, a protected branch and a staging deployment. Closing those gaps needs accounts, hosting and decisions, and the learner should finish them and rehearse the live review before submitting.

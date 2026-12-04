@@ -1,7 +1,8 @@
 # Deployment
 
-**Nothing has been deployed.** There is no host, domain, certificate or live URL. This is the
-prepared procedure and what was verified locally.
+A free **demo** is live at https://streamsphere-demo.onrender.com ([deploy-render.md](deploy-render.md)). The **staging**
+deployment described here has **not been performed**. This is the prepared procedure and what was
+verified locally.
 
 | Item | Prepared | Verified |
 |---|---|---|

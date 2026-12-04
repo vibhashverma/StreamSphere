@@ -1,7 +1,8 @@
 # Free demo on Render, kept awake with UptimeRobot
 
-**Status: not yet deployed.** CI builds the image and smoke tests it with 512 MB of memory and a
-tenth of a CPU (job `render-demo`); check that job is green before following this guide.
+**Status: deployed** at https://streamsphere-demo.onrender.com; [14 of 14 live checks passed](../evidence/assessment-14-deployment/live-check-render.txt)
+on 4 December 2026. CI also builds the image and smoke tests it with 512 MB of memory and a tenth of
+a CPU (job `render-demo`).
 
 This is a **demo**, not the staging environment of assessment 14: the whole project runs in one
 container ([render.Dockerfile](../docker/render.Dockerfile)).

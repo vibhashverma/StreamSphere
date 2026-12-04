@@ -2,7 +2,7 @@
 #   cp .env.example .env.docker   (replace every secret and add POSTGRES_PASSWORD)
 #   docker compose --env-file .env.docker up -d --build
 #   docker compose --env-file .env.docker --profile seed run --rm seed
-# STATUS: written for this project; NOT executed (Docker was not available on the build machine).
+# STATUS: built and smoke tested in GitHub Actions (job `containers`).
 x-app-env: &app-env
   NODE_ENV: development
   DATABASE_URL: postgres://streamsphere:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/streamsphere

@@ -35,14 +35,14 @@ Design decisions: [docs/security.md](../../docs/security.md), [DECISIONS.md](../
 - [x] Automated tests and captured run: [test-run.txt](test-run.txt)
 - [x] Invalid input and failures handled with safe errors
 - [x] Assessment README with setup, design and usage
-- [ ] Committed to a GitHub repository (local Git only; no remote)
+- [x] Committed to a GitHub repository (https://github.com/vibhashverma/StreamSphere)
 - [ ] Learner can explain, demonstrate and change it (for the learner to confirm)
 
 ## Limitations
 
 - Signed URLs are access control, not DRM; segments are not encrypted.
 - Revocation reaches the edge within about 1 second.
-- HTTPS is configured for deployment but was never exercised.
+- HTTPS was exercised only on the free demo; the staging proxy configuration never ran.
 - No external penetration test.
 
 ## Evidence inventory

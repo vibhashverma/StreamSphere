@@ -1,0 +1,20 @@
+# First run, commit d50dc72 (found the exposed internal endpoints; fixed in 3fc6b6a)
+# 2026-12-04T07:49Z: 13 checks passed; 'internal endpoints hidden from the internet' FAILED (HTTP 401)
+
+# Rerun after redeploying (owner confirmed the redeploy)
+Live check of https://streamsphere-demo.onrender.com at 2026-12-04T08:06:03.960Z
+PASS  the demo password published in the repository is refused  (HTTP 401)
+PASS  register a synthetic account  (HTTP 201)
+PASS  session cookie is HttpOnly and Secure
+PASS  playback refused without a subscription  (HTTP 403 subscription_required)
+PASS  mock payment activates the subscription  (HTTP 201/200)
+PASS  playback authorised after subscribing  (HTTP 201)
+PASS  master manifest served  (HTTP 200)
+PASS  variant manifest served  (HTTP 200)
+PASS  video segment served  (HTTP 200, 241204 bytes)
+PASS  segment refused without the device key  (HTTP 403)
+PASS  subscription ended  (HTTP 200)
+PASS  old segment link refused after the subscription ends  (HTTP 403)
+PASS  new playback refused after the subscription ends  (HTTP 403 subscription_expired)
+PASS  internal endpoints hidden from the internet  (HTTP 404)
+exit=0

@@ -1,9 +1,9 @@
 # Containers
 
-**Status: written but never built or run. Docker is not installed on the build machine.** Only the
-Compose files' YAML syntax was checked
-([output](../evidence/assessment-09-docker/compose-yaml-check.txt)). Treat the first build as
-untested.
+**Status: built and run in GitHub Actions** (job `containers`: build, start, health wait, seed, smoke
+test; [run](https://github.com/vibhashverma/StreamSphere/actions/runs/47292661679)). Docker was never run on the build machine, which does not have it. The
+production override was not run. [render.Dockerfile](../docker/render.Dockerfile) is a separate
+single-container demo ([deploy-render.md](deploy-render.md)).
 
 | Service | Image | Notes |
 |---|---|---|

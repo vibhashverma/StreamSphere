@@ -85,7 +85,7 @@ A = [
          tests=[api("tests/capstone.test.ts"), ws("apps/edge")],
          copies=[("evidence/capstone/token-replay-tests.txt", "token-replay-tests.txt"), ("evidence/capstone/mutation-check-results.txt", "mutation-check-results.txt"), (E + "playback-authorize-api-example.json", "api-examples/playback-authorize-api-example.json"), (E + "error-subscription-expired-example.json", "api-examples/error-subscription-expired-example.json"), (T + "npm-audit.txt", "npm-audit.txt"), (T + "pip-audit.txt", "pip-audit.txt")] + shots("expired-mid-playback", "stream-limit", "device-limit", "viewer-blocked-from-admin", "admin-protected-change", "admin-audit-log"),
          cases=("Authorised device plays", "Changed signature, expiry, asset, path", "Other device or user, roles, step-up", "Key rotation, replayed webhooks, edge fail-closed"),
-         limits=["Signed URLs are access control, not DRM; segments are not encrypted.", "Revocation reaches the edge within about 1 second.", "HTTPS is configured for deployment but was never exercised.", "No external penetration test."]),
+         limits=["Signed URLs are access control, not DRM; segments are not encrypted.", "Revocation reaches the edge within about 1 second.", "HTTPS was exercised only on the free demo; the staging proxy configuration never ran.", "No external penetration test."]),
     dict(n=5, slug="python-media-processing", title="Python media processing", status=DONE,
          objective="Metadata extraction, thumbnail generation, file validation and media job orchestration using test assets and a documented transcoding tool or mock.",
          built=["Python worker: [apps/media-worker](../../apps/media-worker) with real FFmpeg (from imageio-ffmpeg)", "Content validation and full decode, HLS ladder, thumbnails, leases, backoff, dead-letter, cancel, atomic promotion", "Versioned processing profiles: [ladder.json](../../apps/media-worker/profiles/ladder.json)"],
@@ -118,27 +118,29 @@ A = [
          copies=shots("payment-sandbox", "account-active-subscription"),
          cases=("Signed webhook activates once", "Bad signature, old delivery", "Cancelled subscription not revived", "Storage and e-mail outages"),
          limits=["No real payment provider, CDN, object store or mail server was contacted."]),
-    dict(n=9, slug="docker", title="Docker media infrastructure", status=UNVER,
+    dict(n=9, slug="docker", title="Docker media infrastructure", status=DONE,
          objective="Containerise UI, API, processing workers, analytics, PostgreSQL, Redis and media tooling with appropriate storage mounts.",
-         built=["Dockerfiles: [docker/](../../docker) (non-root)", "[docker-compose.yml](../../docker-compose.yml), staging and production overrides: health checks, volumes, resource limits", "Documented local workflow without Docker (the one actually used)"],
-         setup="docs/docker.md (requires Docker, which this machine does not have)", docs=["docs/docker.md"],
-         tests=[], copies=[],
-         cases=("Not executed", "Not executed", "Not executed", "Not executed"),
-         limits=["**No image was built and no container was run.** Only YAML structure was checked.", "docker-health-check.png was not produced because it would require a running container.", "Redis was never run."]),
+         built=["Dockerfiles: [docker/](../../docker) (non-root)", "[docker-compose.yml](../../docker-compose.yml), staging and production overrides: health checks, volumes, resource limits", "Single-container demo image: [render.Dockerfile](../../docker/render.Dockerfile)"],
+         setup="docs/docker.md. The build machine has no Docker; containers were built and run in GitHub Actions.", docs=["docs/docker.md"],
+         tests=[], copies=[(T + "github-actions-run.txt", "github-actions-run.txt")],
+         ci="job `containers`: Compose build, start, health wait, seed and smoke test; all images built and scanned",
+         cases=("Compose stack healthy, seeded, smoke test passed (CI)", "Not tested in containers", "Smoke test: anonymous and wrong-device calls refused", "Not tested in containers"),
+         limits=["Verified on GitHub's runners only; Docker was never run on the build machine.", "docker-health-check.png was not produced; the CI run page is the record.", "The job does not assert that the API used Redis rather than its in-process fallback."]),
     dict(n=10, slug="git-workflow", title="Git media workflow", status=PART,
          objective="Version metadata schema and processing changes, use protected branches, review media security and maintain release notes.",
-         built=["Local repository with conventional commits", "Numbered immutable migrations, metadata versions, processing profile versions", "[CODEOWNERS](../../.github/CODEOWNERS), [pull request template](../../.github/pull_request_template.md), [CHANGELOG.md](../../CHANGELOG.md)"],
-         setup="docs/governance.md explains how to publish and protect `main`.", docs=["docs/governance.md"],
+         built=["Public repository: https://github.com/vibhashverma/StreamSphere, conventional commits", "Numbered immutable migrations, metadata versions, processing profile versions", "[CODEOWNERS](../../.github/CODEOWNERS), [pull request template](../../.github/pull_request_template.md), [CHANGELOG.md](../../CHANGELOG.md)"],
+         setup="docs/governance.md explains how to protect `main`.", docs=["docs/governance.md"],
          tests=[api("tests/api.test.ts", "-t", "versions metadata")], copies=[],
          cases=("Metadata edit creates a new version", "Stale version rejected", "Role boundary on editing", "Publishing without media blocked"),
-         limits=["**No GitHub remote, so branch protection, reviews and pull requests were not exercised.**", "CODEOWNERS contains placeholder team names.", "Commit timestamps reflect a short AI-assisted session."]),
+         limits=["**Branch protection, reviews and pull requests were not exercised**; commits went straight to `main`.", "CODEOWNERS contains placeholder team names.", "Commit timestamps reflect a short AI-assisted build."]),
     dict(n=11, slug="ci-cd", title="Streaming CI/CD", status=UNVER,
          objective="Automate API/UI/Python tests, media pipeline tests, security scans, Docker builds and staging deployment.",
-         built=["[ci.yml](../../.github/workflows/ci.yml): static, test, e2e, security, images", "[deploy.yml](../../.github/workflows/deploy.yml): staging with smoke test, approval-gated production"],
-         setup="Push to GitHub and configure environments and secrets (docs/governance.md).", docs=["docs/governance.md", "docs/testing.md"],
-         tests=[], copies=[(T + n, "local-equivalents/" + n) for n in ["lint-typecheck.txt", "api-tests-coverage.txt", "edge-tests.txt", "web-component-tests.txt", "python-tests-coverage.txt", "e2e-tests.txt", "npm-audit.txt", "pip-audit.txt"]],
-         cases=("Local equivalents of test jobs passed", "Not executed on GitHub", "Not executed", "Not executed"),
-         limits=["**The workflows never ran.** ci-pipeline-result.png does not exist.", "Gitleaks, Trivy, image builds and staging deployment were not executed anywhere."]),
+         built=["[ci.yml](../../.github/workflows/ci.yml): static, test, e2e, security, images, containers, render-demo", "[deploy.yml](../../.github/workflows/deploy.yml): staging with smoke test, approval-gated production"],
+         setup="CI runs on every push to `main`. Deployment needs environments and secrets (docs/governance.md).", docs=["docs/governance.md", "docs/testing.md"],
+         tests=[], copies=[(T + "github-actions-run.txt", "github-actions-run.txt")],
+         ci="[all CI jobs passed](https://github.com/vibhashverma/StreamSphere/actions/runs/47292661679)",
+         cases=("All CI jobs passed on GitHub", "Earlier runs failed on real findings, which were fixed", "Secret, dependency, filesystem and image scans", "Deployment workflow never ran"),
+         limits=["**The staging and production deployment workflow never ran** (no staging host). The Render demo is deployed manually from its dashboard.", "ci-pipeline-result.png was not captured; the run page and github-actions-run.txt are the record."]),
     dict(n=12, slug="streaming-testing", title="Streaming testing", status=DONE,
          objective="Test expired subscription, token replay, concurrent devices, failed upload, duplicate processing job, progress sync and content permissions.",
          built=["Vitest + Supertest against real PostgreSQL, React Testing Library, pytest, Playwright in Chrome", "Mutation check: [scripts/mutation-check.mjs](../../scripts/mutation-check.mjs)"],
@@ -169,11 +171,12 @@ A = [
          limits=["The Postman collection was generated and checked for structure; it was not run in Postman/Newman."]),
     dict(n=14, slug="deployment", title="Streaming deployment", status=PART,
          objective="Deploy with HTTPS, object storage, CDN configuration, secret management, monitoring, backups and resource limits for processing workers.",
-         built=["Preparation only: production Compose, [Caddyfile](../../deploy/Caddyfile), cache rules, private database, worker limits", "Health, readiness and metrics endpoints", "Backup and restore verification: [scripts/backup.mjs](../../scripts/backup.mjs), smoke test: [scripts/smoke.mjs](../../scripts/smoke.mjs)"],
-         setup="docs/deployment.md lists the steps once a host, domain and secrets exist.", docs=["docs/deployment.md"],
+         built=["**Live demo over HTTPS: https://streamsphere-demo.onrender.com** (free single-container service, [render.yaml](../../render.yaml), [guide](../../docs/deploy-render.md))", "Staging preparation: Compose, [Caddyfile](../../deploy/Caddyfile), cache rules, private database, worker limits", "Backup and restore verification: [scripts/backup.mjs](../../scripts/backup.mjs); checks: [smoke.mjs](../../scripts/smoke.mjs), [live-check.mjs](../../scripts/live-check.mjs)"],
+         setup="docs/deploy-render.md (demo), docs/deployment.md (staging).", docs=["docs/deploy-render.md", "docs/deployment.md"],
          tests=[], copies=[],
-         cases=("Local backup/restore PASSED; local smoke test 9/9", "Not executed", "Not executed", "Not executed"),
-         limits=["**Nothing is deployed.** No host, domain, HTTPS certificate, live URL, object storage, CDN or monitoring system.", "Blocked on resources that need the learner's accounts and possibly payment."]),
+         ci="live checks in [live-check-render.txt](live-check-render.txt), 14 of 14 on the redeployed demo",
+         cases=("Register, mock payment, playback over HTTPS", "Not tested on the live site", "No subscription, no device key, ended subscription: all refused", "Exposed internal endpoints found, fixed and rechecked"),
+         limits=["**This is a demo, not a staging environment**: one free container; database and media reset on restart or deploy.", "No object storage, CDN, monitoring system, off-host backups or custom domain on the deployment.", "Backup and restore were verified locally only.", "Demo subscriptions lapse about 30 days after an image build."]),
     dict(n=15, slug="incident-simulation", title="Streaming incident simulation", status=DONE,
          objective="Investigate failed transcoding, playback interruption, entitlement mismatch, high CDN/API latency and media storage outage.",
          built=["Five reproducible incidents in [incidents.test.ts](../../apps/api/tests/incidents.test.ts)", "Root cause reports: [docs/incidents.md](../../docs/incidents.md)", "One real player defect found and fixed: 115.1 s to 1.1 s before the viewer is told"],
@@ -220,6 +223,8 @@ def readme(a, folder, missing):
     test_line = "[x] Automated tests and captured run: [test-run.txt](test-run.txt)" if a["tests"] else (
         "[x] Captured test runs included (copies of the full runs)" if a["n"] == 12 else
         "[ ] No automated test of the assessed capability could be executed (see limitations)")
+    if a.get("ci"):
+        test_line = f"[x] Verified outside the build machine: {a['ci']}"
     verified = a["status"] in (DONE, MOCK)
     box = "[x]" if verified else "[ ]"
     c = a["cases"]
@@ -239,7 +244,7 @@ def readme(a, folder, missing):
         f"- {test_line}\n"
         f"- {box} Invalid input and failures handled with safe errors\n"
         f"- [x] Assessment README with setup, design and usage\n"
-        f"- [ ] Committed to a GitHub repository (local Git only; no remote)\n"
+        f"- [x] Committed to a GitHub repository (https://github.com/vibhashverma/StreamSphere)\n"
         f"- [ ] Learner can explain, demonstrate and change it (for the learner to confirm)",
         "## Limitations\n\n" + "\n".join(f"- {x}" for x in a["limits"]),
         "## Evidence inventory\n\n" + (inventory(folder) or "- (none)"),
@@ -283,7 +288,7 @@ put(cap, E + "error-subscription-expired-example.json", "api-examples/error-subs
 (cap / "README.md").write_text(
     """# Capstone: expired subscribers cannot replay old links
 
-**Status: Completed and verified (local).** Playback authorization is checked server-side and media
+**Status: Completed and verified (locally and on the live demo).** Playback authorization is checked server-side and media
 jobs are retry-safe.
 
 ## How it is enforced
@@ -302,7 +307,7 @@ jobs are retry-safe.
 - [x] Stream and device limits under concurrency: [device-limit-concurrency-tests.txt](device-limit-concurrency-tests.txt)
 - [x] Duplicate job and crashed worker are safe: [duplicate-job-tests.txt](duplicate-job-tests.txt)
 - [x] Disabling a guard makes tests fail (12 of 12): [mutation-check-results.txt](mutation-check-results.txt)
-- [ ] Verified on a deployed HTTPS environment (nothing is deployed)
+- [x] Verified on the live HTTPS demo: [live-check-render.txt](../assessment-14-deployment/live-check-render.txt)
 
 ## Known limits
 

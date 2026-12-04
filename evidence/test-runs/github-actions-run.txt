@@ -1,0 +1,157 @@
+GitHub Actions workflow 'ci', commit 3fc6b6a566474f0f44455a612123ca64372c5f9f
+https://github.com/vibhashverma/StreamSphere/actions/runs/47292661679
+conclusion: success
+
+success  static  (2026-12-04T07:52:00Z to 2026-12-04T07:52:46Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Run actions/setup-python@v5
+           success  Run npm ci
+           success  Run pip install -r requirements-dev.txt
+           success  Run npm run lint
+           success  Run npm run format:check
+           success  Run npm run typecheck
+           success  Run ruff check apps media scripts
+           success  Post Run actions/setup-python@v5
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  test  (2026-12-04T07:52:00Z to 2026-12-04T07:54:24Z)
+           success  Set up job
+           success  Initialize containers
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Run actions/setup-python@v5
+           success  Run npm ci
+           success  Run pip install -r requirements-dev.txt
+           success  Run node scripts/init-env.mjs
+           success  Run PGPASSWORD=ci-only-password createdb -h 127.0.0.1 -U streamsphere streamsphere_test
+           success  API, capstone, incident, edge and web tests with coverage
+           success  Media pipeline (real FFmpeg) and recommendation tests
+           success  Mutation check of the security guards
+           success  Run actions/upload-artifact@v4
+           success  Post Run actions/setup-python@v5
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Stop containers
+           success  Complete job
+success  security  (2026-12-04T07:52:00Z to 2026-12-04T07:53:01Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Run actions/setup-python@v5
+           success  Run npm ci
+           success  Run npm audit --audit-level=high
+           success  Run pip install pip-audit && pip-audit -r apps/media-worker/requirements.txt -r apps/recommendations/requirements.txt
+           success  Secret scan (full history)
+           success  Filesystem and configuration scan
+           success  Post Filesystem and configuration scan
+           success  Post Run actions/setup-python@v5
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  containers  (2026-12-04T07:54:26Z to 2026-12-04T07:58:34Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Create a throwaway environment file
+           success  Run docker compose --env-file .env up -d --build --wait --wait-timeout 300
+           success  Run docker compose --env-file .env --profile seed run --rm seed
+           success  Run node scripts/smoke.mjs
+           success  Record container health and users
+           skipped  Show service logs
+           success  Run actions/upload-artifact@v4
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  e2e  (2026-12-04T07:54:26Z to 2026-12-04T07:57:23Z)
+           success  Set up job
+           success  Initialize containers
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Run actions/setup-python@v5
+           success  Run npm ci
+           success  Run pip install -r requirements-dev.txt
+           success  Run node scripts/init-env.mjs
+           success  Run python media/generate.py
+           success  Run npm run build
+           success  Start the stack, seed, smoke test and run browser tests
+           skipped  Run actions/upload-artifact@v4
+           success  Post Run actions/setup-python@v5
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Stop containers
+           success  Complete job
+success  render-demo  (2026-12-04T07:54:26Z to 2026-12-04T07:58:31Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run actions/setup-node@v4
+           success  Run docker build -f docker/render.Dockerfile -t streamsphere-demo .
+           success  Start with 512 MB and a tenth of a CPU, then smoke test
+           skipped  Show container logs
+           success  Post Run actions/setup-node@v4
+           success  Post Run actions/checkout@v4
+           success  Complete job
+           notice: Demo memory: 251.6MiB / 512MiB
+           notice: Demo startup: ready after 52 s
+success  images (edge, docker/node.Dockerfile, APP=edge)  (2026-12-04T07:54:26Z to 2026-12-04T07:55:14Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run docker/setup-buildx-action@v3
+           success  Run docker/build-push-action@v6
+           success  Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           skipped  List the findings
+           success  Post Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           success  Post Run docker/build-push-action@v6
+           success  Post Run docker/setup-buildx-action@v3
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  images (web, docker/web.Dockerfile)  (2026-12-04T07:54:26Z to 2026-12-04T07:56:32Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run docker/setup-buildx-action@v3
+           success  Run docker/build-push-action@v6
+           success  Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           skipped  List the findings
+           success  Post Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           success  Post Run docker/build-push-action@v6
+           success  Post Run docker/setup-buildx-action@v3
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  images (recommendations, docker/recommendations.Dockerfile)  (2026-12-04T07:54:26Z to 2026-12-04T07:55:15Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run docker/setup-buildx-action@v3
+           success  Run docker/build-push-action@v6
+           success  Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           skipped  List the findings
+           success  Post Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           success  Post Run docker/build-push-action@v6
+           success  Post Run docker/setup-buildx-action@v3
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  images (api, docker/node.Dockerfile, APP=api)  (2026-12-04T07:54:26Z to 2026-12-04T07:55:20Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run docker/setup-buildx-action@v3
+           success  Run docker/build-push-action@v6
+           success  Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           skipped  List the findings
+           success  Post Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           success  Post Run docker/build-push-action@v6
+           success  Post Run docker/setup-buildx-action@v3
+           success  Post Run actions/checkout@v4
+           success  Complete job
+success  images (worker, docker/worker.Dockerfile)  (2026-12-04T07:54:26Z to 2026-12-04T07:56:00Z)
+           success  Set up job
+           success  Run actions/checkout@v4
+           success  Run docker/setup-buildx-action@v3
+           success  Run docker/build-push-action@v6
+           success  Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           skipped  List the findings
+           success  Post Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+           success  Post Run docker/build-push-action@v6
+           success  Post Run docker/setup-buildx-action@v3
+           success  Post Run actions/checkout@v4
+           success  Complete job

@@ -4,13 +4,13 @@
 
 | Item | State |
 |---|---|
-| Redis (required stack) | adapter written; never run against a Redis server; in-process fallback used |
+| Redis (required stack) | adapter written; ran as a container in CI, but no test asserts the API used it; in-process fallback elsewhere |
 | Background jobs with BullMQ | not used; a PostgreSQL lease queue is the job mechanism |
 | S3 / MinIO | adapters written; never run |
-| Docker images and Compose | written; never built or run |
-| GitHub repository URL, branch protection | none; local repository only |
-| GitHub Actions runs | none |
-| Deployment, domain, HTTPS, live URL | none |
+| Docker images and Compose | built and run in GitHub Actions only |
+| Branch protection, pull requests | not exercised |
+| Deployment workflow | never run |
+| Deployment | free single-container demo over HTTPS only; no staging, custom domain, object storage or CDN |
 | Monitoring system and alerts | endpoints and metrics only |
 | ffprobe | optional path not exercised |
 | Load testing, cross-browser, assistive technology | not done |
@@ -36,5 +36,5 @@ exists; the demonstrated processing uses real FFmpeg.
 
 Built with an AI coding assistant. The learner remains responsible for understanding and
 explaining it. The assistant's permission system refused one command that would have downloaded and
-run a third-party Redis build; Redis therefore stays unverified. To close that gap, install Redis
+run a third-party Redis build; Redis was never run locally. To close that gap, install Redis
 (or Docker) yourself, set `REDIS_URL`, and run the tests and stack.

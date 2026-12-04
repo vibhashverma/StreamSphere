@@ -4,7 +4,7 @@
 
 Trunk-based: short branches into `main`, merged by pull request.
 
-Recommended protection for `main` (**to be enabled on GitHub; no remote exists yet**):
+Recommended protection for `main` (**not yet enabled**):
 require a pull request with one approval and Code Owner review · require the `static`, `test`,
 `e2e`, `security` and `images` checks · require branches to be up to date · block force pushes and
 deletion · require resolved conversations.
@@ -42,17 +42,14 @@ lifetime unchanged or justified · logs carry no URLs · test media is generated
 | e2e | build, start stack, seed, smoke test, Playwright |
 | security | npm audit, pip-audit, Gitleaks, Trivy filesystem and configuration |
 | images | build all images, Trivy image scan |
+| containers | build and start the Compose stack, seed, smoke test |
+| render-demo | build the single-container demo, run it with 512 MB, smoke test |
 | deploy | staging with smoke test, then production behind environment approval |
 
-**The workflows have not run on GitHub.** Equivalent local runs are in
-[evidence/test-runs/](../evidence/test-runs/).
+The `ci` workflow [passed on GitHub](https://github.com/vibhashverma/StreamSphere/actions/runs/47292661679). The `deploy` workflow has **never deployed**: no
+staging host is configured.
 
-## To publish
+## Still to do
 
-```powershell
-git remote add origin https://github.com/<you>/streamsphere.git
-git push -u origin main
-```
-
-Then replace `@OWNER/...` in CODEOWNERS, enable branch protection, and create the `staging` and
+Replace `@OWNER/...` in CODEOWNERS, enable branch protection, and create the `staging` and
 `production` environments (production with a required reviewer).

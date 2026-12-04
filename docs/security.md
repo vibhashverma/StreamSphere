@@ -81,7 +81,7 @@ Each key guard was disabled in turn and the related tests had to fail: **12 of 1
 `npm audit` and `pip-audit` reported no known vulnerabilities on the capture date
 ([npm](../evidence/test-runs/npm-audit.txt), [pip](../evidence/test-runs/pip-audit.txt)). Tracked
 files and Git history were searched for the real local secret values with no match. Gitleaks and
-Trivy are configured in CI but **have not run**.
+Trivy (filesystem, configuration and images) run in CI and passed.
 
 ## What this does not protect against
 

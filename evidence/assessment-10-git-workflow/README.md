@@ -8,13 +8,13 @@ Version metadata schema and processing changes, use protected branches, review m
 
 ## What was built
 
-- Local repository with conventional commits
+- Public repository: https://github.com/vibhashverma/StreamSphere, conventional commits
 - Numbered immutable migrations, metadata versions, processing profile versions
 - [CODEOWNERS](../../.github/CODEOWNERS), [pull request template](../../.github/pull_request_template.md), [CHANGELOG.md](../../CHANGELOG.md)
 
 ## Setup and usage
 
-docs/governance.md explains how to publish and protect `main`.
+docs/governance.md explains how to protect `main`.
 
 Design decisions: [docs/governance.md](../../docs/governance.md), [DECISIONS.md](../../DECISIONS.md)
 
@@ -35,14 +35,14 @@ Design decisions: [docs/governance.md](../../docs/governance.md), [DECISIONS.md]
 - [x] Automated tests and captured run: [test-run.txt](test-run.txt)
 - [ ] Invalid input and failures handled with safe errors
 - [x] Assessment README with setup, design and usage
-- [ ] Committed to a GitHub repository (local Git only; no remote)
+- [x] Committed to a GitHub repository (https://github.com/vibhashverma/StreamSphere)
 - [ ] Learner can explain, demonstrate and change it (for the learner to confirm)
 
 ## Limitations
 
-- **No GitHub remote, so branch protection, reviews and pull requests were not exercised.**
+- **Branch protection, reviews and pull requests were not exercised**; commits went straight to `main`.
 - CODEOWNERS contains placeholder team names.
-- Commit timestamps reflect a short AI-assisted session.
+- Commit timestamps reflect a short AI-assisted build.
 
 ## Evidence inventory
 

@@ -1,6 +1,6 @@
 # Capstone: expired subscribers cannot replay old links
 
-**Status: Completed and verified (local).** Playback authorization is checked server-side and media
+**Status: Completed and verified (locally and on the live demo).** Playback authorization is checked server-side and media
 jobs are retry-safe.
 
 ## How it is enforced
@@ -19,7 +19,7 @@ jobs are retry-safe.
 - [x] Stream and device limits under concurrency: [device-limit-concurrency-tests.txt](device-limit-concurrency-tests.txt)
 - [x] Duplicate job and crashed worker are safe: [duplicate-job-tests.txt](duplicate-job-tests.txt)
 - [x] Disabling a guard makes tests fail (12 of 12): [mutation-check-results.txt](mutation-check-results.txt)
-- [ ] Verified on a deployed HTTPS environment (nothing is deployed)
+- [x] Verified on the live HTTPS demo: [live-check-render.txt](../assessment-14-deployment/live-check-render.txt)
 
 ## Known limits
 

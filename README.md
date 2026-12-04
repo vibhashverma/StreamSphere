@@ -4,7 +4,8 @@ An educational OTT platform: publish test media, process it into HLS, sell acces
 **sandbox** subscription, and play it only while the viewer is still entitled.
 
 > Synthetic data and generated test media only. Payments, e-mail and the CDN are **mocks**.
-> Signed URLs are access control, **not DRM**. Nothing is deployed.
+> Signed URLs are access control, **not DRM**.
+> A free [demo](https://streamsphere-demo.onrender.com) is live ([how](docs/deploy-render.md)); it resets on restart.
 
 ## Prerequisites
 

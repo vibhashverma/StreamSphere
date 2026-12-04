@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Environment check (Windows 11, 8 logical CPUs, 5.9 GB RAM)
 
@@ -14,10 +14,10 @@ Last updated: 2026-12-03
 | FFmpeg | no system install | the binary shipped with `imageio-ffmpeg` is used |
 | ffprobe | no | metadata is parsed from `ffmpeg -i`; `FFPROBE_PATH` is honoured if set |
 | Redis | no | in-process fallback; **the Redis adapter has not run against a real server** |
-| Docker, WSL | no | container files are **not executed** on this machine |
+| Docker, WSL | no | containers are built and run in GitHub Actions only |
 | MinIO | download unavailable (HTTP 410) | filesystem storage adapter; **the S3 adapter has not run against MinIO or AWS** |
-| GitHub CLI / remote | no | workflows are **not executed** on GitHub |
-| Public host, domain, TLS | no | **nothing is deployed** |
+| GitHub | [repository](https://github.com/vibhashverma/StreamSphere) | CI passes there |
+| Public host | [Render demo](https://streamsphere-demo.onrender.com) | HTTPS demo; **no staging host or custom domain** |
 
 Ports used: web 3600, API 4600, edge 4610, recommendations 8600, PostgreSQL 5470.
 Ports already used by other projects on this machine were left alone.
@@ -32,9 +32,9 @@ coding assistant's permission classifier. No other route was taken to obtain tha
 | 0 Analysis, environment, planning | done |
 | 1–8 Foundation, database, auth, backend, frontend, playback, Python services, integrations, capstone | done and tested locally |
 | 9 Testing, incidents, mutation check, coverage | done |
-| 10 Docker and local setup | local workflow verified; container files **written, not executed** |
-| 11 Git and CI | local repository and workflows written; **no remote, never run** |
-| 12 Deployment | preparation and local backup/restore only; **not deployed** |
+| 10 Docker and local setup | local workflow verified; containers verified in CI |
+| 11 Git and CI | on GitHub, CI passes; no branch protection |
+| 12 Deployment | free demo live; staging **not deployed** |
 | 13–16 Evidence, incidents, demo video, PDF | done |
 | 17 Final verification | done; see the final report |
 
