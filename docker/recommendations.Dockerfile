@@ -1,8 +1,8 @@
 FROM python:3.13-slim
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir --upgrade pip
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY apps/recommendations/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 COPY apps/recommendations ./apps/recommendations
 RUN useradd --uid 1000 --create-home reco
 USER reco

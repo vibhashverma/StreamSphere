@@ -175,3 +175,29 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: container-health, path: ci-artifacts, if-no-files-found: ignore }
+
+  # The single-container demo, under the limits of the smallest free host.
+  render-demo:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: docker build -f docker/render.Dockerfile -t streamsphere-demo .
+      - name: Start with 512 MB and a tenth of a CPU, then smoke test
+        run: |
+          export SMOKE_PASSWORD=$(openssl rand -hex 16)
+          docker run -d --name demo --memory=512m --memory-swap=512m --cpus=0.1 -p 10000:10000 -e SEED_PASSWORD=$SMOKE_PASSWORD streamsphere-demo
+          start=$(date +%s)
+          timeout 900 bash -c 'until curl -fs -m 20 http://127.0.0.1:10000/login >/dev/null; do docker inspect -f "{{.State.Running}}" demo | grep -q true || exit 1; sleep 5; done'
+          echo "::notice title=Demo startup::ready after $(( $(date +%s) - start )) s"
+          SMOKE_BASE_URL=http://127.0.0.1:10000 node scripts/smoke.mjs
+          echo "::notice title=Demo memory::$(docker stats --no-stream --format '{{.MemUsage}}' demo)"
+      - name: Show container logs
+        if: failure()
+        run: |
+          docker inspect -f 'running={{.State.Running}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}' demo || true
+          logs=$( (docker inspect -f 'oom={{.State.OOMKilled}} exit={{.State.ExitCode}}' demo; docker logs --tail 30 demo) 2>&1 | cut -c1-300 )
+          echo "$logs"
+          echo "::error title=Demo logs::$(echo "$logs" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"

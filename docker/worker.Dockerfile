@@ -1,8 +1,8 @@
 FROM python:3.13-slim
-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir --upgrade pip
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY apps/media-worker/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 COPY apps/media-worker ./apps/media-worker
 COPY media ./media
 RUN useradd --uid 1000 --create-home worker && mkdir -p .local/storage .local/test-media && chown -R worker .local
